@@ -1,0 +1,24 @@
+{
+    "name": "rickwest/basketball-starter",
+    "extra": {
+        "statamic": {
+            "name": "Basketball Starter",
+            "description": "Starting point for basketball team website with schedule, roster and news."
+        },
+        "laravel": {
+            "providers": [
+                "Rickwest\\BasketballStarter\\ServiceProvider"
+            ]
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Rickwest\\BasketballStarter\\": "src"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests"
+        }
+    }
+}
