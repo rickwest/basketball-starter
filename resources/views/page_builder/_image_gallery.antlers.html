@@ -1,0 +1,11 @@
+{{ partial:page_builder.block }}
+    <div class="mx-auto max-w-screen-2xl px-6 lg:px-8" x-data="lightbox">
+        <div class="mx-auto grid lg:grid-cols-3 gap-3 md:gap-4" x-ref="gallery">
+            {{ images }}
+            <a href="{{ url }}" data-pswp-width="{{ width }}" data-pswp-height="{{ height }}" target="_blank">
+                <img src="{{ url }}" class="w-full object-cover rounded" />
+            </a>
+            {{ /images }}
+        </div>
+    </div>
+{{ /partial:page_builder.block }}

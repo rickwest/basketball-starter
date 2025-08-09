@@ -1,0 +1,17 @@
+{{ slides = (3 - (articles | length)) }}
+
+<div x-data="carousel({{ autoplay }})">
+    <div x-ref="swiper" class="swiper">
+        <div class="swiper-wrapper">
+            {{ if articles }}
+                {{ articles }}
+                    {{ partial:news.slide }}
+                {{ /articles }}
+            {{ /if }}
+            {{ collection:news :limit="slides" }}
+                {{ partial:news.slide }}
+            {{ /collection:news }}
+        </div>
+        <div class="swiper-pagination"></div>
+    </div>
+</div>

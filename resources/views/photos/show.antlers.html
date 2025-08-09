@@ -1,0 +1,48 @@
+<div class="bg-primary">
+    <div class="mx-auto max-w-screen-2xl p-6 lg:px-8 lg:py-15">
+        <h1 class="font-bold font-brand leading-none mb-0 text-xl relative md:text-5xl text-white">{{ title | strip_tags }}</h1>
+        <div class="mt-6 md:mt-12 relative items-center flex justify-between flex-wrap">
+            <div class="items-center flex justify-between lg:flex-nowrap lg:justify-start gap-4">
+                <div>
+                    <div class="font-bold font-brand leading-none mb-0 text-md md:text-xl relative text-white">{{ content }}</div>
+                    <div class="mt-3 flex space-x-1 text-sm text-white">
+                        <span>{{ date->diffForHumans() }}</span>
+                        {{ if tags }}
+                            {{ tags }}
+                                <span class="font-bold" aria-hidden="true">&middot;</span>
+                                <span class="font-bold"> {{ title }}</span>
+                            {{ /tags }}
+                        {{ /if }}
+                    </div>
+                </div>
+                <div x-data="copyText('{{ current_url }}')">
+                    <button type="button" x-on:click="copy"
+                            class="appearance-none cursor-pointer overflow-hidden uppercase transition-colors duration-150 text-white hover:bg-primary hover:text-white focus:bg-primary focus:border-primary focus:text-white rounded-full border-2 border-white hover:no-underline p-0 inline-flex items-center justify-center w-10 h-10"
+                            aria-label="Copy URL to share this article">
+                        <template x-if="!copied">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"
+                                 focusable="false">
+                                <path fill="currentColor"
+                                      d="m16.407 7.922-1.543 1.542-2.7-2.7a3.823 3.823 0 0 0-5.4 0 3.823 3.823 0 0 0 0 5.4l2.7 2.7-1.542 1.543-2.7-2.7a6.007 6.007 0 0 1 0-8.485 6.007 6.007 0 0 1 8.485 0zm4.243 4.242a6.007 6.007 0 0 1 0 8.486c-2.302 2.301-6.021 2.333-8.368.105L9.464 17.95l1.543-1.543 2.7 2.7a3.823 3.823 0 0 0 5.4 0 3.823 3.823 0 0 0 0-5.4l-2.7-2.7 1.543-1.543zm-2.7 4.243-1.543 1.543-8.485-8.486 1.542-1.542z"></path>
+                            </svg>
+                        </template>
+                        <template x-if="copied">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6">
+                                <path fill-rule="evenodd" d="M19.916 4.626a.75.75 0 0 1 .208 1.04l-9 13.5a.75.75 0 0 1-1.154.114l-6-6a.75.75 0 0 1 1.06-1.06l5.353 5.353 8.493-12.74a.75.75 0 0 1 1.04-.207Z" clip-rule="evenodd" />
+                            </svg>
+                        </template>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="mx-auto max-w-screen-2xl px-6 lg:px-8" x-data="lightbox">
+        <div class="mx-auto grid lg:grid-cols-2 gap-6 md:gap-8" x-ref="gallery">
+            {{ images }}
+            <a href="{{ url }}" data-pswp-width="{{ width }}" data-pswp-height="{{ height }}" target="_blank">
+                <img src="{{ url }}" class="h-full w-full object-cover" />
+            </a>
+            {{ /images }}
+        </div>
+    </div>
+</div>

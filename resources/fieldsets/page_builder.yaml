@@ -1,0 +1,142 @@
+title: 'Page Builder'
+fields:
+  -
+    handle: page_builder
+    field:
+      collapse: true
+      type: replicator
+      display: 'Page Builder'
+      listable: false
+      sets:
+        basic:
+          display: Basic
+          instructions: 'Basic text based blocks'
+          icon: text-formatting-initial-letter
+          sets:
+            hero:
+              display: Hero
+              icon: align-object-top
+              fields:
+                -
+                  handle: main_heading
+                  field:
+                    type: text
+                    display: 'Main Heading'
+                -
+                  handle: sub_heading
+                  field:
+                    type: text
+                    display: 'Sub Heading'
+                -
+                  handle: background_image
+                  field:
+                    container: assets
+                    type: assets
+                    display: 'Background Image'
+                -
+                  handle: cta_link
+                  field:
+                    max_items: 1
+                    collections:
+                      - pages
+                    type: entries
+                    display: 'CTA Link'
+                    width: 50
+                -
+                  handle: cta_text
+                  field:
+                    placeholder: 'Learn more'
+                    type: text
+                    display: 'CTA Text'
+                    width: 50
+                -
+                  handle: overlay
+                  field:
+                    type: toggle
+                    display: Overlay
+                    instructions: 'Enable to add an overlay over the background, to ensure contrast with the text in the foreground.'
+            content:
+              display: Content
+              icon: text-formatting-image-left
+              fields:
+                -
+                  import: content
+                -
+                  handle: prose_xl
+                  field:
+                    type: toggle
+                    display: 'Prose XL'
+                    instructions: 'Larger text on bigger screens'
+        interactive:
+          display: Interactive
+          instructions: 'Interactive blocks'
+          icon: programming-script-code
+          sets:
+            image_gallery:
+              display: 'Image Gallery'
+              fields:
+                -
+                  handle: images
+                  field:
+                    max_files: 9
+                    container: assets
+                    type: assets
+                    display: Images
+            latest_news:
+              display: 'Latest News'
+              fields:
+                -
+                  import: theme
+                -
+                  import: latest_news
+            hero_carousel:
+              display: 'Hero Carousel'
+              fields:
+                -
+                  handle: autoplay
+                  field:
+                    default: true
+                    type: toggle
+                    display: Autoplay
+                -
+                  handle: articles
+                  field:
+                    max_items: 3
+                    collections:
+                      - news
+                    type: entries
+                    display: Articles
+            contact_form:
+              display: 'Contact Form'
+              fields:
+                -
+                  handle: heading
+                  field:
+                    type: text
+                    display: Heading
+                -
+                  handle: subheading
+                  field:
+                    type: text
+                    display: Subheading
+                -
+                  handle: email
+                  field:
+                    type: text
+                    display: Email
+                -
+                  handle: phone
+                  field:
+                    type: text
+                    display: Phone
+                -
+                  handle: address
+                  field:
+                    type: markdown
+                    display: Address
+                -
+                  handle: contact_form
+                  field:
+                    max_items: 1
+                    type: form
+                    display: 'Contact Form'

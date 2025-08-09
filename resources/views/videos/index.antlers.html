@@ -1,0 +1,12 @@
+<div class="bg-white py-12">
+    <div class="mx-auto max-w-screen-2xl px-6 lg:px-8">
+        {{ collection:videos paginate="12" as="videos" }}
+        <div class="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+            {{ videos }}
+            {{ partial:videos.videos-card variant="vertical" }}
+            {{ /videos }}
+        </div>
+        {{ partial:components.pagination }}
+        {{ /collection:videos }}
+    </div>
+</div>

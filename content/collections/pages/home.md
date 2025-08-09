@@ -1,16 +1,26 @@
 ---
-title: Home
 id: home
-template: home
 blueprint: pages
+title: Home
+template: home
+page_builder:
+  -
+    id: mdrw2kzm
+    autoplay: true
+    type: hero_carousel
+    enabled: true
+    articles:
+      - 838e506e-08f4-4a07-b069-80b2422b3dc7
+  -
+    id: mdkoyzjt
+    heading: 'Latest News'
+    type: latest_news
+    enabled: true
+    theme: default
+  -
+    id: mdu77dlv
+    type: contact_form
+    enabled: true
+updated_by: f0d1bc48-7f8c-414c-8f80-f2e5ca257d22
+updated_at: 1754436856
 ---
-## Welcome to your brand new Statamic site!
-
-Not sure what to do next? Here are a few ideas, but feel free to explore in your own way, in your own time.
-
-- [Jump into the Control Panel](/cp) and edit this page or begin setting up your own collections and blueprints.
-- [Head to the docs](https://statamic.dev) and learn how Statamic works.
-- [Watch some Statamic videos](https://youtube.com/statamic) on YouTube.
-- [Join our Discord chat](https://statamic.com/discord) and meet thousands of other Statamic developers.
-- [Start a discussion](https://github.com/statamic/cms/discussions) and get answers to your questions.
-- [Star Statamic on Github](https://github.com/statamic/cms) if you enjoy using it!

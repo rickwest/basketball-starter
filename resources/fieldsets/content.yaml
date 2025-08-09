@@ -1,0 +1,27 @@
+title: 'Content With Sets'
+fields:
+  -
+    handle: content
+    field:
+      remove_empty_nodes: false
+      type: bard
+      display: Content
+      buttons:
+        - h2
+        - h3
+        - bold
+        - italic
+        - unorderedlist
+        - orderedlist
+        - removeformat
+        - quote
+        - anchor
+        - image
+        - table
+        - h1
+        - h4
+        - underline
+        - alignleft
+        - aligncenter
+        - alignright
+        - alignjustify

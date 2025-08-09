@@ -1,0 +1,52 @@
+<div x-data="contactForm">
+    {{ form:contact attr:x-ref="form" attr:@submit.prevent="submitForm" }}
+        <template x-if="errors.length">
+            <div class="p-4 bg-red-600 rounded shadow text-white font-semibold mb-8">
+                <p class="flex items-center gap-4">
+                    <span>⚠️</span><span>There were some errors with your submission:</span>
+                </p>
+                <ul class="list-disc list-inside mt-4">
+                    <template x-for="error in errors">
+                        <li x-text="error"></li>
+                    </template>
+                </ul>
+            </div>
+        </template>
+        <template x-if="success">
+            <div class="p-4 bg-green-600 rounded shadow text-white font-semibold mb-8">
+                <p>
+                    Thanks for your submission!
+                </p>
+            </div>
+        </template>
+        <div class="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2">
+            <div class="sm:col-span-2">
+                <label for="name" class="block text-sm/6 font-semibold text-primary">Name</label>
+                <div class="mt-2">
+                    <input id="name" type="text" name="name" x-model="formData.name" autocomplete="name" value="{{ old:name }}" class="block w-full rounded-md bg-white px-3.5 py-2 text-base text-primary outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-secondary" required />
+                </div>
+            </div>
+            <div class="sm:col-span-2">
+                <label for="email" class="block text-sm/6 font-semibold text-primary">Email</label>
+                <div class="mt-2">
+                    <input id="email" type="email" name="email" x-model="formData.email" autocomplete="email" value="{{ old:email }}" class="block w-full rounded-md bg-white px-3.5 py-2 text-base text-primary outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-secondary" required/>
+                </div>
+            </div>
+            <div class="sm:col-span-2">
+                <label for="subject" class="block text-sm/6 font-semibold text-primary">Subject</label>
+                <div class="mt-2">
+                    <input id="subject" type="text" name="subject" x-model="formData.subject" value="{{ old:subject }}" class="block w-full rounded-md bg-white px-3.5 py-2 text-base text-primary outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-secondary" required />
+                </div>
+            </div>
+            <div class="sm:col-span-2">
+                <label for="message" class="block text-sm/6 font-semibold text-primary">Message</label>
+            <div class="mt-2">
+                <textarea id="message" name="message" x-model="formData.message" rows="3" class="block w-full rounded-md bg-white px-3.5 py-2 text-base text-primary outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-secondary" required>{{ old:message }}</textarea>
+            </div>
+        </div>
+    </div>
+    <div class="mt-10">
+        {{ partial:components.button variant="primary" size="lg" text="Submit" class="w-full" }}
+    </div>
+    {{ /form:contact }}
+</div>

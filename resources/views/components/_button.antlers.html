@@ -1,0 +1,25 @@
+{{ if variant == "accent" }}
+    {{ variant_class = "button-accent" }}}
+{{ elseif variant == "outline" }}
+    {{ variant_class = "button-outline" }}
+{{ else }}
+    {{ variant_class = "button" }}
+{{ /if }}
+
+{{ if href }}
+    <a href="{{ href }}" class="px-8 py-2.5 text-sm font-semibold inline-flex items-center justify-center cursor-pointer transition-colors {{ variant_class}} {{ class }}">
+        {{ if text }}
+            {{ text }}
+        {{ else }}
+            {{ slot }}
+        {{ /if }}
+    </a>
+{{ else }}
+    <button type="submit" class="px-8 py-2.5 text-sm font-semibold inline-flex items-center justify-center cursor-pointer transition-colors {{ variant_class}} {{ class }}">
+        {{ if text }}
+            {{ text }}
+        {{ else }}
+            {{ slot }}
+        {{ /if }}
+    </button>
+{{ /if }}

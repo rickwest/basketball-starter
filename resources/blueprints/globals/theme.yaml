@@ -1,0 +1,46 @@
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        display: Colors
+        fields:
+          -
+            handle: primary_color
+            field:
+              lock_opacity: false
+              default_color_mode: HEXA
+              color_modes:
+                - hex
+              display: 'Primary Color'
+              type: color
+              instructions: 'Choose your main team color. This is used as the main color across the site.'
+              width: 50
+          -
+            handle: secondary_color
+            field:
+              lock_opacity: false
+              default_color_mode: HEXA
+              color_modes:
+                - hex
+              display: 'Secondary Color'
+              type: color
+              instructions: 'Choose your secondary color. This is used as an accent color across the site.'
+              width: 50
+      -
+        display: Fonts
+        fields:
+          -
+            handle: font_brand
+            field:
+              type: text
+              display: 'Brand Font'
+              width: 50
+          -
+            handle: font_brand_url
+            field:
+              type: text
+              display: 'Brand Font Url'
+              width: 50
+              validate:
+                - active_url

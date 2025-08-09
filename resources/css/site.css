@@ -1,4 +1,36 @@
 @import "tailwindcss";
-@plugin "@tailwindcss/typography";
 @source "../views";
 @source "../../content";
+
+@theme {
+    --color-primary: var(--primary-color);
+    --color-secondary: var(--secondary-color);
+
+    --font-sans: 'Poppins', 'ui-sans-serif', 'system-ui', 'sans-serif', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji' ;
+    --font-brand: var(--font-brand);
+
+    --color-body: var(--color-primary);
+    --color-heading: var(--color-primary);
+
+    --color-surface: var(--color-white);
+
+    --color-button: var(--color-white);
+    --color-button-bg: var(--color-primary);
+
+    --color-button-inverted: var(--color-primary);
+    --color-button-inverted-bg: var(--color-white);
+
+    --color-button-accent: var(--color-primary);
+    --color-button-accent-bg: var(--color-secondary);
+}
+
+@import "./theme/theme.css";
+@import "./theme/components.css";
+
+@plugin "@tailwindcss/typography";
+
+:root {
+    --swiper-pagination-color: var(--secondary-color);
+    --swiper-pagination-bullet-inactive-color: var(--color-white);
+    --swiper-pagination-bullet-inactive-opacity: 0.6;
+}

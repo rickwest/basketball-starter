@@ -1,0 +1,14 @@
+{{ paginate }}
+<nav class="flex items-center justify-between mt-12">
+    <div class="flex w-0 flex-1">
+        {{ if prev_page }}
+            {{ partial:components.button :href="prev_page" variant="primary-outline" size="lg" text="Previous" }}
+        {{ /if }}
+    </div>
+    <div class="flex w-0 flex-1 justify-end">
+        {{ if next_page }}
+            {{ partial:components.button :href="next_page" variant="primary" size="lg" text="Next" }}
+        {{ /if }}
+    </div>
+</nav>
+{{ /paginate }}

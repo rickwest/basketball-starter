@@ -1,0 +1,108 @@
+<header class="bg-primary sticky top-0 z-50 border-b-2 border-white shadow-2xl" x-data="{ open: false }">
+    <nav class="mx-auto flex max-w-screen-2xl items-center justify-between py-1 lg:py-2 px-6 lg:px-8" aria-label="Global">
+        <div class="flex items-center gap-x-12">
+            <a href="/">
+                <span class="sr-only">{{ team:name }}</span>
+                {{ team:logo }}
+                    <img src="{{ url }}" alt="{{ alt }}" class="h-12 lg:h-20 w-auto" />
+                {{ /team:logo }}
+            </a>
+            <div class="hidden lg:flex lg:gap-x-4 xl:gap-x-8">
+                {{ nav:main }}
+                    {{ if !children }}
+                        <a href="{{ url }}" class="text-sm font-semibold leading-6 text-white uppercase border-b-2 border-transparent hover:border-secondary" {{ if target }}target="{{ target }}"{{ /if }}>{{ title }}</a>
+                    {{ else }}
+                        <div class="group">
+                            <a href="{{ url }}" class="text-sm font-semibold leading-6 text-white uppercase border-b-2 border-transparent hover:border-secondary group-hover:border-secondary" {{ if target }}target="{{ target }}"{{ /if }}>{{ title }}</a>
+                            <div class="invisible absolute z-50 flex flex-col bg-primary p-4 shadow-xl group-hover:visible space-y-4">
+                                {{ children }}
+                                <a href="{{ url }}" class="text-sm font-semibold leading-6 text-white hover:text-secondary" {{ if target }}target="{{ target }}"{{ /if }}>{{ title }}</a>
+                                {{ /children }}
+                            </div>
+                        </div>
+                    {{ /if }}
+                {{ /nav:main }}
+            </div>
+        </div>
+        <div class="flex lg:hidden">
+            <button type="button" class="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-white" @click="open = true">
+                <span class="sr-only">Open main menu</span>
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                     aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
+                </svg>
+            </button>
+        </div>
+        <div class="hidden lg:flex gap-x-4">
+            {{ team:social_links }}
+                <a href="{{ url }}" target="_blank" class="text-white">
+                    <span class="sr-only">{{ name }}</span>
+                    {{ svg :src="icon" class="h-6 w-auto" }}
+                </a>
+            {{ /team:social_links }}
+        </div>
+    </nav>
+    <!-- Mobile menu, show/hide based on menu open state. -->
+    <div class="lg:hidden" role="dialog" aria-modal="true" x-show-="open" x-cloak>
+        <!-- Background backdrop, show/hide based on slide-over state. -->
+        <div class="fixed inset-0 z-10 bg-primary bg-opacity-25 transition-opacity"></div>
+        <div x-show-="open"
+             x-transition:enter="transform transition ease-in-out duration-500"
+             x-transition:enter-start="translate-x-full"
+             x-transition:enter-end="translate-x-0"
+
+             x-transition:leave="transform transition ease-in-out duration-500"
+             x-transition:leave-start="translate-x-0"
+             x-transition:leave-end="translate-x-full"
+             class="fixed inset-y-0 right-0 z-10 w-full overflow-y-auto bg-primary px-6 py-6 sm:max-w-sm"
+        >
+            <div class="flex items-center justify-end">
+                <button type="button" class="-m-2.5 rounded-md p-2.5 text-white" @click="open = false">
+                    <span class="sr-only">Close menu</span>
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                         aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="mt-6 flow-root">
+                <div class="-my-6 divide-y divide-white/10">
+                    <div class="space-y-2 py-6">
+                        {{ nav:main }}
+                            {{ if !children }}
+                                <a href="{{ url }}" class="-mx-3 block px-3 py-2 text-base font-semibold leading-7 text-white uppercase" {{ if target }}target="{{ target }}"{{ /if }}>{{ title }}</a>
+                            {{ else }}
+                                <div class="-mx-3" x-data="{ expanded: false }" x-cloak>
+                                    <div class="flex">
+                                        <a href="{{ url }}" class="flex items-center py-2 pl-3 pr-3.5 text-base font-semibold leading-7 text-white uppercase">{{ title }}</a>
+                                        <button type="button" class="flex flex-1 items-center justify-end py-2 pl-3 pr-3.5 text-base font-semibold leading-7 text-white uppercase" @click="expanded = ! expanded">
+                                            <svg class="h-5 w-5 flex-none" :class="{'rotate-90' : expanded }" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div class="mt-2 space-y-2" x-show="expanded">
+                                        {{ children }}
+                                        <a href="{{ url }}" class="block py-2 pl-6 pr-3 text-sm font-semibold leading-7 text-white hover:text-secondary" {{ if target }}target="{{ target }}"{{ /if }}>{{ title}}</a>
+                                        {{ /children }}
+                                    </div>
+                                </div>
+                            {{ /if }}
+                        {{ /nav:main }}
+                    </div>
+                    <div class="py-12">
+                        <div class="flex gap-x-6">
+                            {{ theme:social_links }}
+                                <a href="{{ url}}" target="_blank" class="text-white">
+                                    <span class="sr-only">{{ name }}</span>
+                                    {{ svg :src="icon" class="h-6 w-auto" }}
+                                </a>
+                            {{ /theme:social_links }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>

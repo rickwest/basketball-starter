@@ -1,0 +1,40 @@
+title: Team
+data:
+  logo: hatters.logo.png
+  name: 'B. Braun Sheffield Hatters'
+  social_links:
+    -
+      id: mc87k2x0
+      name: Facebook
+      url: '#'
+      icon: facebook
+    -
+      id: mc87krez
+      name: X
+      url: '#'
+      icon: twitter
+    -
+      id: mc87kuyr
+      name: Instagram
+      url: '#'
+      icon: instagram
+    -
+      id: mc87kvfb
+      name: Youtube
+      url: '#'
+      icon: youtube
+    -
+      id: mc87kvv8
+      name: TikTok
+      url: '#'
+      icon: tiktok
+    -
+      id: mc87kwl7
+      name: SLB
+      url: '#'
+      icon: slb
+    -
+      id: mc87kxeu
+      name: Dazn
+      url: '#'
+      icon: dazn

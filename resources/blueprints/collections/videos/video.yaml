@@ -1,0 +1,44 @@
+title: Video
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              required: true
+              validate:
+                - required
+          -
+            handle: content
+            field:
+              type: textarea
+              display: Content
+          -
+            handle: video
+            field:
+              type: video
+              display: Video
+          -
+            handle: thumbnail
+            field:
+              max_files: 1
+              min_files: 1
+              container: assets
+              restrict: true
+              type: assets
+              display: Thumbnail
+  sidebar:
+    display: Sidebar
+    sections:
+      -
+        fields:
+          -
+            handle: slug
+            field:
+              type: slug
+              localizable: true
+              validate: 'max:200'

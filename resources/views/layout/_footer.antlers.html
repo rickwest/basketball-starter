@@ -1,0 +1,46 @@
+<footer class="bg-primary" aria-labelledby="footer-heading">
+    <h2 id="footer-heading" class="sr-only">Footer</h2>
+    <div class="mx-auto max-w-screen-2xl px-6 pb-8 pt-20 sm:pt-24 lg:px-8 lg:pt-32">
+        <div class="xl:grid xl:grid-cols-3 xl:gap-8">
+            <div class="grid grid-cols-4 gap-8 xl:col-span-2">
+                {{ nav:footer }}
+                    <div class="mt-10 md:mt-0">
+                        <a href="{{ url }}" class="text-sm font-semibold leading-6 text-white uppercase">{{ title }}</a>
+                        {{ if children }}
+                        <ul role="list" class="mt-6 space-y-4">
+                        {{ children }}
+                            <li>
+                                <a href="{{ url }}" class="text-sm leading-6 text-white">{{ title }}</a>
+                            </li>
+                        {{ /children }}
+                        </ul>
+                        {{ /if }}
+                    </div>
+                {{ /nav:footer }}
+            </div>
+
+            <div class="mt-10 xl:mt-0">
+                <h3 class="text-sm font-semibold leading-6 text-white uppercase">Connect</h3>
+                <div class="mt-6 flex gap-x-6">
+                    {{ team:social_links }}
+                    <a href="{{ url }}" target="_blank" class="text-white">
+                        <span class="sr-only">{{ name }}</span>
+                        {{ svg :src="icon" class="h-6 w-auto" }}
+                    </a>
+                    {{ /team:social_links }}
+                </div>
+
+                <div class="mt-6">
+                    <a href="https://www.playwiththebest.com/">
+                        {{ asset url="/assets/logos/molten.png" }}
+                            <img src="{{ url }}" alt="{{ alt }}" class="h-12 w-auto">
+                        {{ /asset }}
+                    </a>
+                </div>
+             </div>
+        </div>
+        <div class="mt-16 border-t border-white/10 pt-8 sm:mt-20 md:flex md:items-center md:justify-between lg:mt-24">
+            <p class="mt-8 text-xs leading-5 text-white md:order-1 md:mt-0">&copy; {{ now | format('Y') }} {{ team:name }}. All rights reserved.</p>
+        </div>
+    </div>
+</footer>

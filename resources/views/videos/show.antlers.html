@@ -1,0 +1,124 @@
+<header class="bg-primary">
+    <div class="mx-auto max-w-screen-2xl p-6 lg:px-8 lg:pt-10 lg:pb-15">
+        <div class="relative items-center flex justify-between mb-5 flex-wrap md:mb-8">
+            <div
+                class="items-center flex justify-between grow flex-wrap max-xs:justify-start lg:flex-nowrap lg:justify-start">
+                <h1 class="font-bold font-brand leading-none mb-0 text-xl relative md:text-5xl text-white">{{ title | strip_tags }}</h1>
+            </div>
+        </div>
+        <hr class="border-secondary border-t-2 ">
+    </div>
+</header>
+<div class="bg-black text-white py-8 lg:py-10">
+    <div class="px-10 mx-auto max-w-screen-2xl">
+        <div class="flex flex-wrap lg:flex-nowrap lg:-mx-10">
+            <div class="w-full lg:pl-5 lg:pr-5 lg:w-8/12">
+                <div class="brand-font video-player VideoPlayer_videoPlayer__cmxbY">
+                    {{ if video | is_embeddable }}
+                        <!-- Youtube and Vimeo -->
+                        <iframe src="{{ video | embed_url }}" class="w-full aspect-video" allowfullscreen></iframe>
+                    {{ else }}
+                        <!-- Other HTML5 video types -->
+                        <video src="{{ video | embed_url }}" class="w-full aspect-video"></video>
+                    {{ /if }}
+                </div>
+            </div>
+            <div class="w-full lg:relative lg:flex lg:w-4/12 lg:pl-5 lg:pr-5">
+                <ul class="bg-zinc-950 lg:overflow-auto lg:grow lg:absolute lg:top-0 lg:h-full lg:left-5 lg:right-5">
+                    <li>
+                        <a href="{{ current_uri }}" class="bg-transparent w-full text-left py-5 px-4 transition-colors duration-150 text-sm font-bold flex xl:px-5 xl:text-xl border-secondary border-2 border-solid">
+                            <span class="w-32 h-auto relative flex-shrink-0 block mr-5">
+                                <img src="{{ thumbnail }}" alt="{{ title }}">
+                            </span>
+                            <div class="flex flex-col justify-between">
+                                <div class="overflow-hidden text-xl">{{ current_uri === url ? 'NOW PLAYING' : title }}</div>
+                                <div class="mt-1 text-sm flex items-center lowercase">
+                                    {{ date->diffForHumans() }}
+                                </div>
+                            </div>
+                        </a>
+                    </li>
+                    {{#                     {{ collection from="videos" limit="6" }} #}}
+                    {{#                         <li class="relative border-gray-400 border-b px-5 py-4 {{ current_uri === url ? 'bg-white' : '' }}"> #}}
+                    {{#                             <a href="{{ url }}" class="block hover:no-underline group"> #}}
+                    {{#                                 <span #}}
+                    {{#                                     class="font-bold text-lg text-primary font-brand group-hover:underline">{{ title }}</span> #}}
+                    {{#                             </a> #}}
+                    {{#                         </li> #}}
+                    {{#  #}}
+                    {{#  #}}
+                    {{#                         <li> #}}
+                    {{#                             <button #}}
+                    {{#                                     class="VideoPlaylist_videoPlaylistVideo__8fbbR bg-transparent border-gray80 w-full text-left py-5 px-3.75 transition-colors duration-150 text-sm font-bold flex xl:px-5 xl:text-xl border-b" #}}
+                    {{#                                     aria-current="false" type="button" #}}
+                    {{#                                     aria-label="Select video Nuggets Knowledge: Russell Westbrook Is A Game-Changer"><span #}}
+                    {{#                                 class="VideoPlaylist_videoPlaylistVideoImage__8RPzI relative flex-shrink-0 block mr-5"><img #}}
+                    {{#                                 alt="visual representation of content" loading="lazy" decoding="async" data-nimg="fill" #}}
+                    {{#                                 src="https://cdn.nba.com/teams/uploads/sites/1610612743/2025/01/Screenshot-2025-01-19-at-11.37.05%E2%80%AFAM.png?im=Resize=(300)" #}}
+                    {{#                                 style="position: absolute; height: 100%; width: 100%; inset: 0px; color: transparent;"><div #}}
+                    {{#                                 class="TileImageOverlay_tileImageOverlay__aCji1"></div><span #}}
+                    {{#                                 class="VideoPlaylist_videoPlaylistVideoDuration__OazHT absolute text-xs font-normal lg:text-sm">00:11:46</span><span #}}
+                    {{#                                 class="VideoPlaylist_videoPlaylistVideoIcon__iAdNk"><svg xmlns="http://www.w3.org/2000/svg" #}}
+                    {{#                                                                                          width="26" height="26" #}}
+                    {{#                                                                                          viewBox="0 0 26 26"><path #}}
+                    {{#                                 fill="currentColor" d="M22 13 6 25V1z"></path></svg></span></span><span><span #}}
+                    {{#                                 class="VideoPlaylist_videoPlaylistVideoTitle__ZBoK8 overflow-hidden">{{ title }}</span><div #}}
+                    {{#                                 class="mt-1 text-sm flex items-center lowercase post-meta"><time datetime="Sun Jan 19 2025" #}}
+                    {{#                                                                                                  aria-label="1 month ago"><span #}}
+                    {{#                                 aria-hidden="true">1mo</span></time></div></span></button> #}}
+                    {{#                         </li> #}}
+                    {{#                     {{ /collection }} #}}
+                </ul>
+            </div>
+        </div>
+        <div class="hidden lg:mt-10 lg:-mx-5 lg:flex lg:justify-between lg:items-start lg:w-8/12">
+            <div class="lg:max-w-content">{{ (description ? description : title) | strip_tags }}
+            </div>
+            {{#             <button type="button" onclick="navigator.clipboard.writeText({{ current_uri }})" #}}
+            {{#                     class="appearance-none overflow-hidden uppercase transition-colors duration-150 text-white hover:bg-white hover:border-white hover:text-black focus:bg-white focus:border-white focus:text-black rounded-full border-2 hover:no-underline p-0 inline-flex items-center justify-center w-10 h-10" #}}
+            {{#                     aria-label="Copy URL to share this video"> #}}
+            {{#                 <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" #}}
+            {{#                      focusable="false"> #}}
+            {{#                     <path fill="currentColor" #}}
+            {{#                           d="m16.407 7.922-1.543 1.542-2.7-2.7a3.823 3.823 0 0 0-5.4 0 3.823 3.823 0 0 0 0 5.4l2.7 2.7-1.542 1.543-2.7-2.7a6.007 6.007 0 0 1 0-8.485 6.007 6.007 0 0 1 8.485 0zm4.243 4.242a6.007 6.007 0 0 1 0 8.486c-2.302 2.301-6.021 2.333-8.368.105L9.464 17.95l1.543-1.543 2.7 2.7a3.823 3.823 0 0 0 5.4 0 3.823 3.823 0 0 0 0-5.4l-2.7-2.7 1.543-1.543zm-2.7 4.243-1.543 1.543-8.485-8.486 1.542-1.542z"></path> #}}
+            {{#                 </svg> #}}
+            {{#             </button> #}}
+            <div
+                x-data="{
+                    link: '{{ current_url }}',
+                    copied: false,
+                    timeout: null,
+                    copy () {
+                      $clipboard(this.link)
+
+                      this.copied = true
+
+                      clearTimeout(this.timeout)
+
+                      this.timeout = setTimeout(() => {
+                        this.copied = false
+                      }, 3000)
+                    }
+                  }"
+            >
+                <button type="button" x-on:click="copy"
+                        class="appearance-none overflow-hidden uppercase transition-colors duration-150 text-white hover:bg-white hover:border-white hover:text-black focus:bg-white focus:border-white focus:text-black rounded-full border-2 hover:no-underline p-0 inline-flex items-center justify-center w-10 h-10"
+                        aria-label="Copy URL to share this video">
+
+                    <template x-if="!copied">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"
+                             focusable="false">
+                            <path fill="currentColor"
+                                  d="m16.407 7.922-1.543 1.542-2.7-2.7a3.823 3.823 0 0 0-5.4 0 3.823 3.823 0 0 0 0 5.4l2.7 2.7-1.542 1.543-2.7-2.7a6.007 6.007 0 0 1 0-8.485 6.007 6.007 0 0 1 8.485 0zm4.243 4.242a6.007 6.007 0 0 1 0 8.486c-2.302 2.301-6.021 2.333-8.368.105L9.464 17.95l1.543-1.543 2.7 2.7a3.823 3.823 0 0 0 5.4 0 3.823 3.823 0 0 0 0-5.4l-2.7-2.7 1.543-1.543zm-2.7 4.243-1.543 1.543-8.485-8.486 1.542-1.542z"></path>
+                        </svg>
+                    </template>
+                    <template x-if="copied">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6">
+                            <path fill-rule="evenodd" d="M19.916 4.626a.75.75 0 0 1 .208 1.04l-9 13.5a.75.75 0 0 1-1.154.114l-6-6a.75.75 0 0 1 1.06-1.06l5.353 5.353 8.493-12.74a.75.75 0 0 1 1.04-.207Z" clip-rule="evenodd" />
+                        </svg>
+                    </template>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

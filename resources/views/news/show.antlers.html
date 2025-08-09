@@ -1,0 +1,93 @@
+<div class="bg-white mx-auto max-w-screen-2xl p-6 lg:px-8 lg:pt-10 lg:pb-20">
+    <div class="grid grid-cols-1 lg:grid-cols-3 xl:grid-cols-4 gap-6 lg:gap-8">
+        <div class="lg:col-span-2 xl:col-span-3">
+            <div>
+                <div class="mb-6 md:mb-10">
+                    {{ glide :src="featured_image" format="webp" width="1096" }}
+                        <img src="{{ url }}" height="{{ height }}" width="{{ width }}" class="w-full" alt="{{ alt }}">
+                    {{ /glide }}
+                </div>
+                <h1 class="text-primary font-bold font-brand leading-none text-3xl md:text-6xl">
+                    {{ title | strip_tags }}
+                </h1>
+                {{ if subtitle }}
+                    <h2 class="text-primary font-bold font-brand text-xl md:text-2xl mt-3 leading-6 md:leading-10">
+                        {{ subtitle }}
+                    </h2>
+                {{ /if }}
+                <div class="border-secondary mt-6 md:mt-10 border-t-2 py-2.5 md:border-b-2 md:flex md:justify-between">
+                    <div>
+                        <div class="border-b-2 flex items-center pb-2.5 md:border-b-0 md:pb-0 border-secondary">
+                            {{ team:logo }}
+                                <img src="{{ url }}" alt="{{ team:name }}" class="h-12 mr-5 rounded-full w-12 object-cover md:h-20 md:w-20">
+                            {{ /team:logo }}
+                            <div class="font-bold text-primary">{{ team:name }}</div>
+                        </div>
+                    </div>
+                    <div class="md:border-b-0 md:py-4 border-b-2 border-gray-200 flex items-center justify-between py-4 text-primary gap-x-4">
+                        <span class="font-bold">{{ date format="F j, Y" }}</span>
+                        <div x-data="copyText('{{ current_url }}')">
+                            <button type="button" x-on:click="copy"
+                                    class="appearance-none cursor-pointer overflow-hidden uppercase transition-colors duration-150 text-primary hover:bg-primary hover:text-white focus:bg-primary focus:border-primary focus:text-white rounded-full border-2 border-primary hover:no-underline p-0 inline-flex items-center justify-center w-10 h-10"
+                                    aria-label="Copy URL to share this article">
+                                <template x-if="!copied">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"
+                                         focusable="false">
+                                        <path fill="currentColor"
+                                              d="m16.407 7.922-1.543 1.542-2.7-2.7a3.823 3.823 0 0 0-5.4 0 3.823 3.823 0 0 0 0 5.4l2.7 2.7-1.542 1.543-2.7-2.7a6.007 6.007 0 0 1 0-8.485 6.007 6.007 0 0 1 8.485 0zm4.243 4.242a6.007 6.007 0 0 1 0 8.486c-2.302 2.301-6.021 2.333-8.368.105L9.464 17.95l1.543-1.543 2.7 2.7a3.823 3.823 0 0 0 5.4 0 3.823 3.823 0 0 0 0-5.4l-2.7-2.7 1.543-1.543zm-2.7 4.243-1.543 1.543-8.485-8.486 1.542-1.542z"></path>
+                                    </svg>
+                                </template>
+                                <template x-if="copied">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6">
+                                        <path fill-rule="evenodd" d="M19.916 4.626a.75.75 0 0 1 .208 1.04l-9 13.5a.75.75 0 0 1-1.154.114l-6-6a.75.75 0 0 1 1.06-1.06l5.353 5.353 8.493-12.74a.75.75 0 0 1 1.04-.207Z" clip-rule="evenodd" />
+                                    </svg>
+                                </template>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="my-10 max-w-full prose">
+                {{  content }}
+            </div>
+
+            {{# Tags #}}
+            <div class="flex items-center">
+                <div class="accent-primary-border mb-10 lg:ml-auto w-full">
+                    <h2 class="font-bold text-primary font-brand mb-4 text-lg">Tags</h2>
+                    <div class="flex flex-wrap gap-4">
+                        {{ taxonomy:tags }}
+                            {{ partial:components.button :href="url" variant="primary" size="lg" :text="title" }}
+                        {{ /taxonomy:tags }}
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div>
+            <div class="lg:sticky lg:top-10">
+                <h2 class="font-bold text-primary font-brand mb-4 text-lg lg:hidden">Related Articles</h2>
+                <ul class="border-secondary border-t-2 bg-gray-100">
+                    {{ collection from="news" limit="6" }}
+                        <li class="relative border-gray-400 border-b px-5 py-4 {{ current_uri === url ? 'bg-white' : '' }}">
+                            <a href="{{ url }}" class="block hover:no-underline group">
+                                <span class="font-bold text-lg text-primary font-brand group-hover:underline">{{ title }}</span>
+                            </a>
+                        </li>
+                    {{ /collection }}
+                </ul>
+{{#                 <div class="mt-10"> #}}
+{{#                     {{ nocache }} #}}
+{{#                     {{ collection:adverts limit="1" sort="random" }} #}}
+{{#                     <a href="{{ link }}"> #}}
+{{#                         {{ glide :src="image" format="webp" width="960" }} #}}
+{{#                             <img src="{{ url }}" height="{{ height }}" width="{{ width }}" class="w-full rounded" alt="{{ alt }}"> #}}
+{{#                         {{ /glide }} #}}
+{{#                     </a> #}}
+{{#                     {{ /collection:adverts }} #}}
+{{#                     {{ /nocache }} #}}
+{{#                 </div> #}}
+            </div>
+        </div>
+    </div>
+</div>

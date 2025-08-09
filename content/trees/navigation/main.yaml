@@ -1,0 +1,36 @@
+tree:
+  -
+    id: f7a721fb-8c4b-4842-9e67-d310e5f7316c
+    title: Tickets
+    url: '#'
+  -
+    id: 26b2106d-ec1c-437f-94a6-6d9079082ec3
+    title: Schedule
+    url: '#'
+  -
+    id: 1a86822a-15ff-46b3-94c1-884bbeb7fcf7
+    title: Roster
+    url: '#'
+  -
+    id: cd8fdf45-b0e7-4062-88b7-dcca06e0a13f
+    title: Shop
+    url: '#'
+  -
+    id: 9fde0315-6f69-4a25-b223-6da5b742907e
+    entry: c51c3dc3-f6bc-4f8f-b3c7-52f669e7d7f5
+  -
+    id: 747a724c-92f7-4758-adfe-2c653ddd9a4c
+    title: Arena
+    url: '#'
+  -
+    id: 956cfdc5-de41-443c-8816-6fd2799452d4
+    title: Juniors
+    url: '#'
+  -
+    id: 9d109a32-20b4-48c9-bccf-c368c28684d8
+    title: Community
+    url: '#'
+  -
+    id: b143dc0d-8f7d-4a95-97f9-71c69b8126c1
+    title: Contact
+    url: '#'
