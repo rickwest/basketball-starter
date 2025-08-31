@@ -1,0 +1,7 @@
+{{ partial:page_builder.carousel_block }}
+    {{ collection:roster :team:is="featured_team:id" :limit="8"  }}
+        <div class="swiper-slide flex !h-auto">
+            {{ partial:roster.roster-card }}
+        </div>
+    {{ /collection:roster }}
+{{ /partial:page_builder.carousel_block }}

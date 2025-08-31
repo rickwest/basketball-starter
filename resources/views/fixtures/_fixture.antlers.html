@@ -1,0 +1,159 @@
+<div class="flex flex-col rounded-md bg-white border border-gray-300 lg:flex-row lg:min-h-[16rem]" x-data="{ expanded: false }">
+    <div class="{{ home_away === 'home' ? 'bg-primary' : 'bg-gray-200' }} py-1 lg:py-0 px-6 relative rounded-t-md lg:rounded-l-md lg:rounded-tr-none text-center">
+        <span class="transform lg:-rotate-90 text-xs lg:text-base lg:absolute lg:left-0 uppercase font-bold lg:top-1/2 lg:-translate-y-1/2 {{ home_away === 'home' ? 'text-white' : 'text-primary' }}">{{ home_away }}</span>
+    </div>
+    <div class="flex flex-col flex-grow lg:flex-row">
+        <div class="lg:flex lg:flex-col lg:justify-center lg:py-4 lg:px-6 lg:border-r border-gray-200 lg:w-1/3 ">
+            <div class="flex px-4 pt-4 lg:p-0 lg:block">
+                <time class="w-1/2 mb-2 lg:mb-4 lg:w-auto text-primary font-bold block" datetime="{{ date format="Y-m-d" }}">
+                    <div class="text-sm lg:text-base uppercase">{{ date format='l' }}</div>
+                    <div class="text-3.5xl lg:text-4xl leading-10">{{ date format='M j' }}</div>
+                    <div class="text-base lg:text-xl text-primary">{{ date format='g:i A' }}</div>
+                </time>
+                {{ if date | is_future }}
+                    <div class="hidden mb-4 lg:block text-primary text-xs leading-5">
+                        <div class="font-bold uppercase">{{ venue ? venue:title : home_team:venue:title }}</div>
+                        <div>{{ venue ? venue:location : home_team:venue:location }}, {{ venue ? venue:postcode : home_team:venue:postcode }}</div>
+                    </div>
+                {{ endif }}
+                <div class="w-1/2 lg:hidden">
+                    <div class="flex items-center justify-center lg:flex-wrap xl:flex-no-wrap">
+                        <img src="{{ home_away === 'home' ? away_team:logo : home_team:logo }}" class="w-14 h-14 md:w-24 md:h-24" alt="{{ home_away === 'home' ? away_team:title : home_team:title }} logo" loading="lazy" decoding="async">
+                        <div class="p-2 text-primary md:text-xl">
+                            <p>{{ home_away === 'home' ? away_team:city : home_team:city }}</p>
+                            <p class="font-bold">{{ home_away === 'home' ? away_team:name : home_team:name }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {{ if date | is_future }}
+                <span class="border-t border-gray-200 block lg:hidden" :class="{ 'hidden': ! expanded }"></span>
+                <div class="flex">
+                    <div class="w-2/3 lg:w-auto">
+                        <div class="px-4 pt-2 mb-2 lg:hidden lg:px-0 text-primary text-xs leading-5" :class="{ 'hidden': ! expanded }">
+                            <div class="font-bold uppercase">{{ venue ? venue:title : home_team:venue:title }}</div>
+                            <div>{{ venue ? venue:location : home_team:venue:location }}, {{ venue ? venue:postcode : home_team:venue:postcode }}</div>
+                        </div>
+
+                        <div class="px-4 pb-2 lg:pb-0 lg:px-0">
+                            <div class="text-xs leading-4.5 text-primary uppercase {{ tv_broadcaster ? 'mb-0.5' : '' }}">
+                                {{ competition:title }}
+                            </div>
+                            {{ if tv_broadcaster }}
+                                <div class="text-xs leading-4.5 text-primary uppercase">
+                                    <span class="font-bold">TV:</span> <span>{{ tv_broadcaster }}</span>
+                                </div>
+                            {{ /if }}
+                        </div>
+                    </div>
+                </div>
+            {{ else }}
+                <span class="border-t border-gray-200 block lg:hidden"></span>
+                <div class="flex">
+                    {{# Score if it's completed game  #}}
+                    {{ if result && home_team_score && away_team_score }}
+                        <div class="w-full flex flex-col divide-y divide-gray-200 justify-evenly">
+                            <div class="flex space-between items-center flex-wrap px-4 py-2 lg:px-0">
+                                <div class="h-10 w-10 rounded-full flex justify-center items-center mr-4 text-xl text-white font-black {{ result === 'win' ? 'bg-green-500' : 'bg-red-500' }}">{{ result === 'win' ? 'W' : 'L' }}</div>
+                                <div class="text-3xl font-bold dark-primary-color">{{ home_team_score }} - {{ away_team_score }}</div>
+                            </div>
+                        </div>
+                    {{ /if }}
+                </div>
+            {{ endif }}
+
+            {{ if (date | is_future) && (ticket_link || home_away === 'home' || watch_link) }}
+                <div class="px-4 pt-4 mb-4 border-t border-gray-200 lg:hidden">
+                    {{ if ticket_link || home_away === 'home' }}
+                        <a href="{{ ticket_link ?? tickets:single_game_ticket_url }}" target="_blank" class="flex items-center border-2 border-secondary justify-center rounded-full bg-secondary px-4 py-2 text-sm font-semibold text-primary uppercase shadow-sm hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">Tickets</a>
+                    {{ /if }}
+
+                    {{ if watch_link || preview_link || livestats_link || (hospitality_link || home_away === 'home') }}
+                        <div class="mt-4 flex flex-col space-y-4 lg:space-y-0 lg:flex-row lg:space-x-4" :class="{ 'hidden': ! expanded }">
+                            {{ if hospitality_link || home_away === 'home' }}
+                                <a href="{{ hospitality_link ?? tickets:hospitality_ticket_url }}" target="_blank" class="flex items-center border-2 border-secondary justify-center rounded-full bg-secondary px-4 py-2 text-sm font-semibold text-primary uppercase shadow-sm hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">Hospitality</a>
+                            {{ /if }}
+
+                            {{ if watch_link }}
+                                <a href="{{ watch_link }}" target="_blank" class="flex items-center border-2 border-primary justify-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-primary uppercase shadow-sm hover:bg-primary hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 mr-1">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.91 11.672a.375.375 0 010 .656l-5.603 3.113a.375.375 0 01-.557-.328V8.887c0-.286.307-.466.557-.327l5.603 3.112z" />
+                                    </svg>
+                                    Watch
+                                </a>
+                            {{ /if }}
+                            {{ if preview_link }}
+                                <a href="{{ preview_link }}" class="flex items-center border-2 border-primary justify-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-primary uppercase shadow-sm hover:bg-primary hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                                    Preview
+                                </a>
+                            {{ /if }}
+                            {{ if livestats_link }}
+                                <a href="{{ livestats_link }}" class="flex items-center border-2 border-primary justify-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-primary uppercase shadow-sm hover:bg-primary hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                                    Livestats
+                                </a>
+                            {{ /if }}
+                        </div>
+                    {{ /if }}
+                </div>
+            {{ /if }}
+
+
+
+        </div>
+        <div class="flex-col flex-1 hidden lg:flex lg:w-2/3">
+            <div class="flex flex-grow divide-x divide-gray-200">
+                {{#                 <div class="flex flex-col last:border-r border-gray-200 w-3/4"> #}}
+                <div class="flex flex-col">
+                    <div class="p-4 flex items-center h-full">
+                        <div class="flex items-center justify-center lg:flex-wrap xl:flex-no-wrap xl:gap-4">
+                            <img src="{{ home_away === 'home' ? away_team:logo : home_team:logo }}" class="w-14 h-14 md:w-24 md:h-24 lg:w-32 lg:h-32" alt="{{ home_away === 'home' ? away_team:title : home_team:title }} logo" loading="lazy" decoding="async">
+                            <div class="p-2 text-primary md:text-xl">
+                                <p>{{ home_away === 'home' ? away_team:city : home_team:city }}</p>
+                                <p class="font-bold">{{ home_away === 'home' ? away_team:name : home_team:name }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {{ if (date | is_future) && (ticket_link || home_away === 'home' || watch_link) }}
+                <div class="flex flex-wrap items-center p-4 mt-auto border-t border-gray-200">
+                    <div class="flex flex-col space-y-4 lg:space-y-0 lg:flex-row lg:space-x-4">
+                        {{ if ticket_link || home_away === 'home' }}
+                            <a href="{{ ticket_link ?? tickets:single_game_ticket_url }}" class="flex items-center border-2 border-secondary justify-center rounded-full bg-secondary px-4 py-2 text-sm font-semibold text-primary uppercase shadow-sm hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">Tickets</a>
+                        {{ /if }}
+                        {{ if hospitality_link || home_away === 'home' }}
+                            <a href="{{ hospitality_link ?? tickets:hospitality_ticket_url }}" class="flex items-center border-2 border-secondary justify-center rounded-full bg-secondary px-4 py-2 text-sm font-semibold text-primary uppercase shadow-sm hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">Hospitality</a>
+                        {{ /if }}
+                        {{ if watch_link }}
+                            <a href="{{ watch_link }}" class="flex items-center border-2 border-primary justify-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-primary uppercase shadow-sm hover:bg-primary hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 mr-1">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.91 11.672a.375.375 0 010 .656l-5.603 3.113a.375.375 0 01-.557-.328V8.887c0-.286.307-.466.557-.327l5.603 3.112z" />
+                                </svg>
+                                Watch
+                            </a>
+                        {{ /if }}
+                        {{ if preview_link }}
+                            <a href="{{ preview_link }}" class="flex items-center border-2 border-primary justify-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-primary uppercase shadow-sm hover:bg-primary hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                                Preview
+                            </a>
+                        {{ /if }}
+                        {{ if livestats_link }}
+                            <a href="{{ livestats_link }}" class="flex items-center border-2 border-primary justify-center rounded-full bg-white px-4 py-2 text-sm font-semibold text-primary uppercase shadow-sm hover:bg-primary hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                                Livestats
+                            </a>
+                        {{ /if }}
+                    </div>
+                </div>
+            {{ /if }}
+        </div>
+        <button type="button" class="flex justify-center py-1 border-t border-gray-200 lg:hidden" @click="expanded = ! expanded" aria-label="Expand content">
+            <svg class="h-5 w-5 flex-none" :class="{'rotate-180' : expanded }" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+            </svg>
+        </button>
+    </div>
+</div>

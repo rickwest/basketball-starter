@@ -1,0 +1,16 @@
+<div class="bg-white py-12">
+    <div class="mx-auto max-w-screen-2xl px-6 lg:px-8">
+        <div class="flex justify-between items-center py-6 md:py-10">
+            <h1 class="font-bold font-brand leading-none mb-0 text-2xl relative z-10 md:text-5xl text-body">{{ title }}</h1>
+
+            <a target="_blank" href="https://www.superleaguebasketballm.co.uk/competitions/?WHurl=%2Fteam%2F178235%2Fstatistics" class="text-xs md:text-base py-1.5 px-2 md:py-2 md:px-8 border-2 rounded-full text-center font-bold uppercase hover:no-underline transition-colors duration-150 text-body inline-flex items-center justify-center border-primary hover:text-accent hover:bg-primary">Team &amp; Player Stats</a>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3">
+            {{ collection:roster :team:is="featured_team:id" }}
+                <div class="px-2 border-primary sm:border-r-2 sm:[&:nth-child(2n)]:border-r-0 lg:[&:nth-child(2n)]:border-r-2 lg:[&:nth-child(3n)]:border-r-0 pb-10">
+                    {{ partial:roster.roster-card }}
+                </div>
+            {{ /collection:roster }}
+        </div>
+    </div>
+</div>

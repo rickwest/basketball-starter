@@ -1,12 +1,23 @@
-<div class="bg-white py-12">
-    <div class="mx-auto max-w-screen-2xl px-6 lg:px-8">
-        {{ collection:videos paginate="12" as="videos" }}
-        <div class="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-            {{ videos }}
-            {{ partial:videos.videos-card variant="vertical" }}
-            {{ /videos }}
+<div class="theme-dark">
+    <div class="bg-surface py-12">
+        <div class="mx-auto max-w-screen-2xl px-6 lg:px-8">
+            {{ collection:videos paginate="11" as="videos" }}
+            <div class="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+                {{ videos }}
+                {{ if first }}
+                    <div class="hidden sm:flex sm:col-span-2">
+                        {{ partial:videos.videos-card variant="landscape" }}
+                    </div>
+                    <div class="sm:hidden">
+                        {{ partial:videos.videos-card }}
+                    </div>
+                {{ else }}
+                    {{ partial:videos.videos-card }}
+                {{ /if }}
+                {{ /videos }}
+            </div>
+            {{ partial:components.pagination }}
+            {{ /collection:videos }}
         </div>
-        {{ partial:components.pagination }}
-        {{ /collection:videos }}
     </div>
 </div>

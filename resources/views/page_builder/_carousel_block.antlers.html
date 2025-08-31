@@ -1,0 +1,37 @@
+{{ button_class = '' }}
+
+{{ if rounded }}
+    {{ button_class += 'rounded-full' }}
+{{ /if }}
+
+{{ partial:page_builder.block }}
+<div class="py-16 sm:py-24 bg-surface">
+    <div class="mx-auto max-w-screen-2xl">
+        <div class="flex justify-between px-6 lg:px-8">
+            <h1 class="text-3xl font-semibold font-brand text-heading sm:text-5xl uppercase">{{ heading }}</h1>
+            <div class="hidden sm:block">
+                {{ partial:components.button :href="link" :variant="variant" :text="label" :class="button_class" }}
+            </div>
+        </div>
+
+        <div x-data="blockCarousel()" class="mt-6">
+            <div x-ref="block_swiper" class="swiper !px-6 !lg:px-8">
+                <div class="swiper-wrapper py-6 lg-py-8">
+                    {{ slot }}
+                </div>
+
+                <div class="swiper-button-next">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 26 26"><path fill="currentColor" d="m14 2 10.607 10.607-.051.049.05.051L14 23.314l-2.121-2.122 7.07-7.071H2v-3h16.879l-7-7z"></path></svg>
+                </div>
+                <div class="swiper-button-prev">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 26 26"><path fill="currentColor" d="M12.607 2 2 12.607l.05.049-.05.051 10.607 10.607 2.12-2.122-7.07-7.071h16.95v-3H7.727l7-7z"></path></svg>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex justify-center sm:hidden mt-6">
+            {{ partial:components.button :href="link" :variant="variant" :text="label" :class="button_class" }}
+        </div>
+    </div>
+</div>
+{{ /partial:page_builder.block }}

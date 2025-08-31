@@ -1,1 +1,24 @@
-{  }
+tree:
+  -
+    id: e5ce6ee6-c837-4242-9ac3-921ea13c85f0
+    title: Tickets
+  -
+    id: 21979851-3fb5-4085-ae8a-c68b8fc9eea8
+    title: Team
+    children:
+      -
+        id: 22d578d8-6640-472c-ac5b-1a9584070933
+        entry: 9c0fd074-1308-4647-bf47-12becc1cd776
+  -
+    id: 70776f25-4155-4654-b28a-f08a8987686e
+    title: Community
+  -
+    id: d3f56f6b-60c8-41cd-98a6-6ad672eff0ac
+    title: Company
+    children:
+      -
+        id: 49a11f02-cde6-43bb-b7ce-0d08e4b88ba9
+        entry: 51764ba6-ea35-43fd-bdd4-9314d7f7f33f
+      -
+        id: 50ddbdb0-967f-4803-bd07-f66ceb685e04
+        entry: de384e02-8c04-435a-9d88-cc895e5045a7

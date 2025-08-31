@@ -1,15 +1,23 @@
-<div class="swiper-slide" style="height: auto !important;">
-    <div class="bg-primary lg:h-full relative">
+<div class="swiper-slide !h-auto">
+    <div class="bg-primary h-full relative">
+
+        {{# Mobile #}}
+        <div class="bg-gray-50 lg:hidden">
+            {{ glide :src="featured_image" format="webp" }}
+                <img src="{{ url }}" alt="{{ alt }}" class="aspect-3/2 object-cover"/>
+            {{ /glide }}
+        </div>
+
         <div class="mx-auto max-w-7xl lg:h-full">
             <div class="relative z-10 lg:w-full lg:max-w-2xl lg:h-full">
                 <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"
                      class="absolute inset-y-0 right-8 hidden h-full w-80 translate-x-1/2 transform fill-primary lg:block">
                     <polygon points="0,0 90,0 50,100 0,100"/>
                 </svg>
-                <div class="relative px-6 py-24 lg:px-8 lg:py-32 lg:pr-0 lg:h-full">
+                <div class="relative px-6 py-10 lg:px-8 lg:py-32 lg:pr-0 lg:h-full">
                     <div class="h-full flex flex-col justify-center">
                         <div class="mx-auto max-w-2xl lg:mx-0 lg:max-w-xl">
-                            <h1 class="text-5xl font-brand font-semibold tracking-tight text-pretty text-white sm:text-7xl">{{ title }}</h1>
+                            <h1 class="text-5xl font-brand font-semibold tracking-tight text-pretty text-white sm:text-7xl uppercase">{{ title }}</h1>
                             <p class="mt-8 text-lg font-medium text-pretty text-white sm:text-xl/8 font-brand">{{ excerpt || content | raw | bard_text | truncate(160, '...') }}
                             </p>
                             <div class="mt-10 flex items-center gap-x-6">
@@ -20,7 +28,9 @@
                 </div>
             </div>
         </div>
-        <div class="bg-gray-50 lg:absolute lg:inset-y-0 lg:right-0 lg:w-1/2">
+
+        {{# Desktop #}}
+        <div class="bg-gray-50 hidden lg:block lg:absolute lg:inset-y-0 lg:right-0 lg:w-1/2">
             {{ glide :src="featured_image" format="webp" }}
                 <img src="{{ url }}" alt="{{ alt }}"
                      class="aspect-3/2 object-cover lg:aspect-auto lg:size-full"/>

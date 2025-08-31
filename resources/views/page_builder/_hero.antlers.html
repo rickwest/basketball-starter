@@ -1,8 +1,8 @@
 <div class="relative isolate overflow-hidden bg-primary px-6 py-24 sm:py-40 lg:px-8">
     {{ if background_image }}
-{{#         {{ glide :src="background_image" format="webp" width="1920" fit="crop_focal" }} #}}
-{{#             <img src="{{ url }}" height="{{ height }}" width="{{ width }}" class="absolute inset-0 -z-10 h-full w-full object-cover" alt="{{ alt }}"> #}}
-{{#         {{ /glide }} #}}
+        {{ glide :src="background_image" format="webp" width="1920" fit="crop_focal" }}
+            <img src="{{ url }}" height="{{ height }}" width="{{ width }}" class="absolute inset-0 -z-10 h-full w-full object-cover" alt="{{ alt }}">
+        {{ /glide }}
     {{ else  }}
         <p class="object-cover object-center absolute inset-0 w-full h-full">Please add a background image or video.</p>
     {{ /if }}
@@ -11,9 +11,39 @@
     <div class="absolute inset-0 -z-10 bg-primary opacity-60"></div>
     {{ /if }}
 
-    <div class="mx-auto max-w-4xl text-center">
-        <h1 class="text-center text-white text-4xl font-semibold sm:text-5xl lg:text-8xl font-brand uppercase [text-shadow:5px_5px_6px_rgba(0,0,0,.75)]">
-            {{ main_heading }}
-        </h1>
-    </div>
+    {{ if variant === 'left' }}
+        <div class="mx-auto max-w-screen-2xl px-6">
+            <div class="max-w-2xl">
+                <h1 class="text-white font-semibold text-5xl lg:text-8xl font-brand uppercase [text-shadow:5px_5px_6px_rgba(0,0,0,.75)]">
+                    {{ main_heading }}
+                </h1>
+                {{ if sub_heading }}
+                    <div class="mt-8 text-lg font-medium text-pretty text-white sm:text-xl/8 font-brand [text-shadow:2px_2px_3px_rgba(0,0,0,.75)]">
+                        {{ sub_heading }}
+                    </div>
+                {{ /if }}
+                {{ if cta_text && cta_link }}
+                    <div class="mt-10">
+                        {{ partial:components.button :href="cta_link" variant="accent" :text="cta_text" }}
+                    </div>
+                {{ /if }}
+            </div>
+        </div>
+    {{ else }}
+        <div class="mx-auto max-w-4xl text-center">
+            <h1 class="text-white font-semibold text-5xl lg:text-8xl font-brand uppercase [text-shadow:5px_5px_6px_rgba(0,0,0,.75)]">
+                {{ main_heading }}
+            </h1>
+            {{ if sub_heading }}
+            <div class="mt-8 text-lg font-medium text-pretty text-white sm:text-xl/8 font-brand [text-shadow:2px_2px_3px_rgba(0,0,0,.75)]">
+                {{ sub_heading }}
+            </div>
+            {{ /if }}
+            {{ if cta_text && cta_link }}
+            <div class="mt-10">
+                {{ partial:components.button :href="cta_link" variant="accent" :text="cta_text" }}
+            </div>
+            {{ /if }}
+        </div>
+    {{ /if }}
 </div>

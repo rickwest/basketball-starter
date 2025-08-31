@@ -1,0 +1,15 @@
+{{ partial:page_builder.carousel_block }}
+    {{ collection :from="media_collection:handle"  :limit="8" }}
+        <div class="swiper-slide flex !h-auto">
+            {{ if media_collection:handle === 'videos' }}
+                {{ partial:videos.videos-card }}
+            {{ /if }}
+            {{ if media_collection:handle === 'photos' }}
+                {{ partial:photos.photos-card }}
+            {{ /if }}
+            {{ if media_collection:handle === 'news' }}
+                {{ partial:news.article-card }}
+            {{ /if }}
+        </div>
+    {{ /collection }}
+{{ /partial:page_builder.carousel_block }}

@@ -1,0 +1,36 @@
+<div class="bg-white py-8 lg:py-12">
+    <div class="mx-auto max-w-screen-2xl px-6 lg:px-8">
+            <div class="mb-8">
+                <div class="flex flex-wrap w-full">
+                    <hr class="hidden w-full border lg:block border-accent page-filters">
+                    <div class="flex flex-col w-full lg:items-center lg:justify-between lg:flex-row lg:py-4">
+                        <div class="flex justify-between py-4 w-100 lg:w-auto lg:justify-start lg:py-0">
+                            <div class="flex items-center">
+                                <div class="mr-2.5 z-50 relative w-6 md:w-12">
+                                    <div class="page-filters-icon">
+                                        <button type="button"
+                                                class="flex justify-center items-center focus:outline-none relative border-0 rounded-full h-6 w-6 md:h-12 md:w-12 bg-primary"
+                                                aria-haspopup="listbox" aria-labelledby="schedule-page-selected-season"
+                                                aria-controls="schedule_page_season_select_dropdown" aria-expanded="false">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"
+                                                 viewBox="0 0 24 24" class="w-4 h-4 md:h-6 md:w-6">
+                                                <path fill="#fff" fill-rule="evenodd"
+                                                      d="M16.827 4V2h-1.975v2H8.926V2H6.95v2H3v18h18V4h-4.173Zm0 14h-1.975v-2h1.975v2Zm-5.926 0h1.976v-2H10.9v2Zm-1.975 0H6.95v-2h1.975v2Zm5.926-4h1.975v-2h-1.975v2Zm-1.976 0h-1.975v-2h1.976v2Zm-5.925 0h1.975v-2H6.95v2ZM19 6H5v3.5h14V6Zm0 4H5v10h14V10Z"
+                                                      clip-rule="evenodd"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                                <p class="uppercase font-bold font-oswald text-primary text-md sm:text-xl lg:text-3xl xl:text-5xl page-header lg:leading-none">
+                                    {{ title }}
+                                </p>
+                            </div>
+                        </div>
+                        <hr class="block border lg:hidden border-accent">
+                    </div>
+                    <hr class="hidden w-full border lg:block border-accent">
+                </div>
+            </div>
+            {{ livewire:schedule :team="featured_team" }}
+    </div>
+</div>

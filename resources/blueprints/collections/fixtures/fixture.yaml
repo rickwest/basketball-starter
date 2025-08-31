@@ -1,0 +1,154 @@
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              required: true
+              validate:
+                - required
+          -
+            handle: season
+            field:
+              mode: select
+              taxonomies:
+                - season
+              type: terms
+              display: Season
+              width: 33
+              max_items: 1
+              validate:
+                - required
+          -
+            handle: competition
+            field:
+              max_items: 1
+              mode: select
+              create: false
+              collections:
+                - competitions
+              type: entries
+              display: Competition
+              width: 66
+              validate:
+                - required
+          -
+            handle: home_team
+            field:
+              max_items: 1
+              mode: select
+              create: false
+              collections:
+                - teams
+              type: entries
+              display: 'Home Team'
+              validate:
+                - required
+              width: 66
+          -
+            handle: home_team_score
+            field:
+              type: integer
+              display: 'Home Team Score'
+              width: 33
+          -
+            handle: away_team
+            field:
+              max_items: 1
+              mode: select
+              create: false
+              collections:
+                - teams
+              type: entries
+              display: 'Away Team'
+              width: 66
+              validate:
+                - required
+          -
+            handle: away_team_score
+            field:
+              type: integer
+              display: 'Away Team Score'
+              width: 33
+          -
+            handle: venue
+            field:
+              max_items: 1
+              mode: select
+              collections:
+                - venues
+              type: entries
+              display: Venue
+              instructions: 'Defaults to the venue of the home team. Only required if alternative venue.'
+      -
+        display: Links
+        fields:
+          -
+            handle: watch_link
+            field:
+              input_type: url
+              type: text
+              display: 'Watch Link'
+              instructions: 'Link to the livestream. Defaults to the Sharks DAZN page.'
+              default: 'https://www.dazn.com/en-GB/competitor/Competitor:3e7op28t0737jfkdcf5xicxv2'
+              validate:
+                - sometimes
+                - url
+          -
+            handle: ticket_link
+            field:
+              input_type: url
+              type: text
+              display: 'Ticket Link'
+              instructions: 'Link to buy tickets.'
+              validate:
+                - sometimes
+          -
+            handle: preview_link
+            field:
+              input_type: url
+              type: text
+              display: 'Preview Link'
+              visibility: hidden
+          -
+            handle: livestats_link
+            field:
+              input_type: url
+              type: text
+              display: 'Livestats Link'
+              visibility: hidden
+          -
+            handle: hospitality_link
+            field:
+              input_type: url
+              type: text
+              display: 'Hospitality Link'
+              instructions: 'Link to buy hospitality tickets.'
+              validate:
+                - sometimes
+  sidebar:
+    display: Sidebar
+    sections:
+      -
+        fields:
+          -
+            handle: date
+            field:
+              type: date
+              required: true
+              default: now
+              validate:
+                - required
+              display: Date
+              time_enabled: true
+          -
+            handle: slug
+            field:
+              type: slug
+              localizable: true
+              validate: 'max:200'
+title: Fixture

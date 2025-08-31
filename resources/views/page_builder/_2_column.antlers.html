@@ -1,0 +1,16 @@
+{{ partial:page_builder.block }}
+<div class="py-16 sm:py-24 bg-surface">
+    <div class="mx-auto max-w-7xl px-6 lg:px-8 bg-surface">
+        <div class="mx-auto grid max-w-2xl grid-cols-1 items-start gap-x-8 lg:gap-x-14 gap-y-16 sm:gap-y-14 lg:mx-0 lg:max-w-none lg:grid-cols-2">
+            <div class="relative overflow-hidden bg-gray-900 px-6 pt-64 pb-9 shadow-2xl sm:px-12 lg:max-w-full lg:h-full lg:px-8 lg:pb-8 xl:px-10 xl:pb-10 rounded-md">
+                {{ glide :src="image" format="webp" width="960" }} #}}
+                    <img src="{{ url }}" height="{{ height }}" width="{{ width }}" class="absolute inset-0 size-full bg-gray-50 object-cover" alt="{{ alt }}">
+                {{ /glide }}
+            </div>
+            <div class="lg:max-w-2xl lg:mr-4 {{ image_position == 'right' ? 'lg:order-first' : '' }}">
+                {{ partial:components.prose }}
+            </div>
+        </div>
+    </div>
+</div>
+{{ /partial:page_builder.block }}

@@ -1,59 +1,72 @@
-{{ if theme == 'light' }}
-{{ text_color = "text-primary" }}
-{{ background_color = "bg-white" }}
+{{ if variant == 'landscape' }}
+    <div class="relative flex overflow-hidden rounded-md bg-card-surface-inverted group shadow-lg hover:shadow-2xl h-full w-full min-h-64">
+        <div class="relative w-1/2 flex-shrink-0 overflow-hidden">
+            {{ glide :src="images[0]" format="webp" width="720" }}
+                <img src="{{ url }}" height="{{ height }}" width="{{ width }}" class="h-full w-full object-cover group-hover:scale-125 transition duration-300" alt="{{ alt }}">
+            {{ /glide }}
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60"></div>
+        </div>
+        <div class="w-1/2 flex flex-1 flex-col justify-between bg-card-surface-inverted px-6 pt-6 pb-20">
+            <div class="flex-1">
+                <div class="flex justify-center items-center h-14 w-14 bg-accent rounded-full text-primary group-hover:bg-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26" name="gallery" focusable="false" aria-hidden="true"><path fill="currentColor" d="M4.94 6.989v2h-.982v12h14.68V20h1.958v2.989H2v-16zM24.514 3v16H5.918V3zm-12.479 7.914-4.16 4.25V17h14.681v-.336l-3.425-3.5-2.447 2.5zM22.556 5H7.876v7.336l4.16-4.25 4.648 4.75 2.447-2.5 3.425 3.5zm-2.569 2c.676 0 1.224.56 1.224 1.25s-.548 1.25-1.224 1.25-1.223-.56-1.223-1.25S19.31 7 19.987 7"></path></svg>
+                </div>
+                <p class="mt-4 text-4xl lg:5xl font-bold font-brand text-card-body-inverted uppercase">
+                    <a href="{{ url }}">
+                        <span class="absolute inset-0"></span>
+                        {{ title }}
+                    </a>
+                </p>
+                <p class="mt-6 text-xl font-bold font-brand text-card-body-inverted">
+                    {{ excerpt || content | raw | bard_text | truncate(160, '...') }}
+                </p>
+                <p class="mt-6 text-xl uppercase font-bold font-brand text-card-body-inverted">
+                    See More
+                </p>
+            </div>
+        </div>
+        <div class="absolute inset-x-0 bottom-0 p-6">
+            <div class="flex items-center border-t-2 border-accent">
+                <div class="mt-3 flex space-x-1 text-sm text-white">
+                    <span>{{ date->diffForHumans(null, true, true) }}</span>
+                {{ if tags }}
+                    {{ tags }}
+                    <span class="font-bold" aria-hidden="true">&middot;</span>
+                    <span class="font-bold"> {{ title }}</span>
+                    {{ /tags }}
+                {{ /if }}
+            </div>
+        </div>
+    </div>
+</div>
+{{ else }}
 
-{{ horizontal_text_color = text_color }}
-{{ horizontal_background_color = background_color }}
-
-{{ elseif theme == 'dark' }}
-{{ text_color = "text-primary" }}
-{{ background_color = "bg-white"}}
-
-{{ horizontal_text_color = "text-white" }}
-{{ horizontal_background_color = "bg-primary"}}
-{{ /if }}
-
-{{ if variant == 'vertical' }}
-{{# <div class="relative flex flex-col overflow-hidden rounded group shadow-lg hover:shadow-2xl h-full"> #}}
-<div class="relative isolate overflow-hidden bg-primary rounded group shadow-lg hover:shadow-2xl h-full flex">
-
+<div class="relative isolate overflow-hidden bg-card-surface-inverted rounded-md group shadow-lg hover:shadow-2xl h-full flex">
     {{ glide :src="images[0]" format="webp" width="720" }}
         <img src="{{ url }}" height="{{ height }}" width="{{ width }}" class="absolute inset-0 -z-10 h-full w-full object-cover group-hover:scale-125 transition duration-300" alt="{{ alt }}">
     {{ /glide }}
-
-{{#     <div class="absolute inset-0 -z-10 bg-black opacity-70"></div> #}}
-
-{{#     <div class="absolute inset-0 -z-10 bg-gradient-to-t from-primary via-primary/60"></div> #}}
     <div class="absolute inset-0 -z-10 bg-gradient-to-t from-black via-black/60"></div>
-{{#     <div class="flex-shrink-0 overflow-hidden"> #}}
-{{#         {{ glide :src="images[0]" format="webp" width="720" }} #}}
-{{#             <img src="{{ url }}" height="{{ height }}" width="{{ width }}" class="h-60 w-full object-cover group-hover:scale-125 transition duration-300" alt="{{ alt }}"> #}}
-{{#         {{ /glide }} #}}
-{{#     </div> #}}
-
     <div class="mt-60 flex flex-1 flex-col grow justify-between p-6">
-
         <div class="flex-1">
-    <div class="flex justify-center items-center h-14 w-14 bg-secondary rounded-full text-primary group-hover:bg-white">
-        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26" name="gallery" focusable="false" aria-hidden="true"><path fill="currentColor" d="M4.94 6.989v2h-.982v12h14.68V20h1.958v2.989H2v-16zM24.514 3v16H5.918V3zm-12.479 7.914-4.16 4.25V17h14.681v-.336l-3.425-3.5-2.447 2.5zM22.556 5H7.876v7.336l4.16-4.25 4.648 4.75 2.447-2.5 3.425 3.5zm-2.569 2c.676 0 1.224.56 1.224 1.25s-.548 1.25-1.224 1.25-1.223-.56-1.223-1.25S19.31 7 19.987 7"></path></svg>
-    </div>
-<div class="flex-1 mt-4">
-<p class="text-xl font-bold font-brand text-white">
-    <a href="{{ url }}">
-    <span class="absolute inset-0"></span>
-{{ title }}
-</a>
-</p>
-</div>
+            <div class="flex justify-center items-center h-14 w-14 bg-accent rounded-full text-primary group-hover:bg-white">
+                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26" name="gallery" focusable="false" aria-hidden="true"><path fill="currentColor" d="M4.94 6.989v2h-.982v12h14.68V20h1.958v2.989H2v-16zM24.514 3v16H5.918V3zm-12.479 7.914-4.16 4.25V17h14.681v-.336l-3.425-3.5-2.447 2.5zM22.556 5H7.876v7.336l4.16-4.25 4.648 4.75 2.447-2.5 3.425 3.5zm-2.569 2c.676 0 1.224.56 1.224 1.25s-.548 1.25-1.224 1.25-1.223-.56-1.223-1.25S19.31 7 19.987 7"></path></svg>
+            </div>
+            <div class="flex-1 mt-4">
+                <p class="text-xl font-bold font-brand text-white">
+                    <a href="{{ url }}">
+                        <span class="absolute inset-0"></span>
+                        {{ title }}
+                    </a>
+                </p>
+            </div>
         </div>
-
-        <div class="mt-6 flex items-center border-t-2 border-secondary">
+        <div class="mt-6 flex items-center border-t-2 border-accent">
             <div class="mt-3 flex space-x-1 text-sm text-white">
-                <span>{{ date->diffForHumans() }}</span>
+                <span>{{ date->diffForHumans(null, true, true) }}</span>
                 {{ if tags }}
                     {{ tags }}
                         <span class="font-bold" aria-hidden="true">&middot;</span>
-                    <span class="font-bold"> {{ title }}</span>
+                        <span class="font-bold"> {{ title }}</span>
                     {{ /tags }}
                 {{ /if }}
             </div>
@@ -62,38 +75,4 @@
 </div>
 {{ /if }}
 
-{{ if variant == 'horizontal' }}
-<div class="relative flex overflow-hidden rounded group {{ theme == 'dark' ? 'shadow-2xl' : 'shadow-lg' }} hover:shadow-2xl h-full w-full min-h-64">
-    <div class="relative w-1/2 flex-shrink-0 overflow-hidden">
-        {{ glide :src="featured_image" format="webp" width="720" }}
-            <img src="{{ url }}" height="{{ height }}" width="{{ width }}" class="h-full w-full object-cover group-hover:scale-125 transition duration-300" alt="{{ alt }}">
-        {{ /glide }}
-        <div class="absolute inset-0 bg-gradient-to-t from-black/60"></div>
-    </div>
-    <div class="w-1/2 flex flex-1 flex-col justify-between {{ horizontal_background_color }} px-6 pt-6 pb-20">
-        <div class="flex-1">
-            <p class="text-4xl lg:5xl font-bold font-brand {{ horizontal_text_color }} uppercase">
-                <a href="{{ url }}">
-                    <span class="absolute inset-0"></span>
-                    {{ title }}
-                </a>
-            </p>
-            <p class="mt-6 text-xl font-bold font-brand {{ horizontal_text_color }}">
-                {{ excerpt || content | raw | bard_text | truncate(160, '...') }}
-            </p>
-            <p class="mt-6 text-xl uppercase font-bold font-brand {{ horizontal_text_color }}">
-                Read More
-            </p>
-        </div>
-    </div>
-    <div class="absolute inset-x-0 bottom-0 p-6">
-        <div class="flex items-center border-t-2 border-secondary">
-            <div class="mt-3 flex space-x-1 text-sm text-white">
-                <span>{{ date->diffForHumans() }}</span>>
-                <span class="font-bold" aria-hidden="true">&middot;</span>
-                <span class="font-bold">{{ if categories }} {{ categories }} {{ title }} {{ /categories }} {{ else }} News{{ /if }}</span>
-            </div>
-        </div>
-    </div>
-</div>
-{{ /if }}
+

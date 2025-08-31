@@ -1,0 +1,39 @@
+title: CTA
+fields:
+  -
+    handle: link
+    field:
+      collections:
+        - pages
+        - photos
+        - videos
+        - news
+      type: link
+      display: Link
+  -
+    handle: label
+    field:
+      type: text
+      display: Label
+  -
+    handle: variant
+    field:
+      options:
+        -
+          key: default
+          value: Default
+        -
+          key: outline
+          value: Outline
+        -
+          key: accent
+          value: Accent
+      default: default
+      type: select
+      display: Variant
+      instructions: 'Colour variant'
+  -
+    handle: rounded
+    field:
+      type: toggle
+      display: Rounded

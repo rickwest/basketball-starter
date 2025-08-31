@@ -74,8 +74,8 @@ tabs:
                 -
                   handle: icon
                   field:
-                    directory: resources/svg
                     type: icon
                     display: Icon
                     width: 25
                     folder: social
+                    directory: resources/svg

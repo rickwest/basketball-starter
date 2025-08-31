@@ -3,6 +3,10 @@
     --color-heading: var(--color-white);
     --color-surface: var(--color-primary);
 
-    --color-button: var(--color-white);
-    --color-button-bg: var(--color-primary);
+    --color-button: var(--color-primary);
+    --color-button-bg: var(--color-secondary);
+    --color-button-bg-hover: var(--color-white);
+
+    --color-button-outline: var(--color-primary);
+    --color-button-outline-bg: var(--color-white);
 }

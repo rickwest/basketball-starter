@@ -1,0 +1,110 @@
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              required: true
+              validate:
+                - required
+          -
+            handle: first_name
+            field:
+              type: text
+              display: 'First Name'
+          -
+            handle: last_name
+            field:
+              type: text
+              display: 'Last Name'
+          -
+            handle: number
+            field:
+              type: integer
+              display: Number
+          -
+            handle: position
+            field:
+              options:
+                guard: Guard
+                point_guard: 'Point Guard'
+                shooting_guard: 'Shooting Guard'
+                forward: Forward
+                small_forward: 'Small Forward'
+                power_forward: 'Power Forward'
+                center: Center
+              taggable: true
+              push_tags: true
+              type: select
+              display: Position
+          -
+            handle: date_of_birth
+            field:
+              type: date
+              display: 'Date of Birth'
+          -
+            handle: height
+            field:
+              type: integer
+              display: Height
+          -
+            handle: weight
+            field:
+              type: integer
+              display: Weight
+          -
+            handle: nationality
+            field:
+              options:
+                usa: USA
+                gbr: GBR
+                por: POR
+              taggable: true
+              push_tags: true
+              type: select
+              display: Nationality
+          -
+            handle: stats_link
+            field:
+              type: text
+              display: 'Stats Link'
+          -
+            handle: image
+            field:
+              max_files: 1
+              min_files: 1
+              container: assets
+              restrict: true
+              show_set_alt: false
+              type: assets
+              display: Image
+              folder: roster
+          -
+            handle: team
+            field:
+              max_items: 1
+              mode: select
+              collections:
+                - teams
+              type: entries
+              display: Team
+              query_scopes:
+                - featured_team
+              validate:
+                - required
+  sidebar:
+    display: Sidebar
+    sections:
+      -
+        fields:
+          -
+            handle: slug
+            field:
+              type: slug
+              localizable: true
+              validate: 'max:200'
+title: Roster

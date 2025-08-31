@@ -1,0 +1,13 @@
+title: Fixtures
+template: fixtures/index
+layout: layout
+taxonomies:
+  - season
+revisions: false
+date: true
+sort_dir: asc
+preview_targets:
+  -
+    label: Entry
+    url: '{permalink}'
+    refresh: true

@@ -36,10 +36,7 @@ fields:
                 -
                   handle: cta_link
                   field:
-                    max_items: 1
-                    collections:
-                      - pages
-                    type: entries
+                    type: link
                     display: 'CTA Link'
                     width: 50
                 -
@@ -55,10 +52,26 @@ fields:
                     type: toggle
                     display: Overlay
                     instructions: 'Enable to add an overlay over the background, to ensure contrast with the text in the foreground.'
+                -
+                  handle: variant
+                  field:
+                    options:
+                      -
+                        key: default
+                        value: Default
+                      -
+                        key: left
+                        value: 'Left Aligned'
+                    type: select
+                    display: Variant
+                    max_items: 1
+                    default: default
             content:
               display: Content
               icon: text-formatting-image-left
               fields:
+                -
+                  import: theme
                 -
                   import: content
                 -
@@ -67,6 +80,37 @@ fields:
                     type: toggle
                     display: 'Prose XL'
                     instructions: 'Larger text on bigger screens'
+            divider:
+              display: Divider
+              icon: layout-table-row-insert
+              fields: {  }
+            2_column:
+              display: '2 Column'
+              icon: layout-split-verical
+              fields:
+                -
+                  import: theme
+                -
+                  import: content
+                -
+                  handle: image
+                  field:
+                    container: assets
+                    type: assets
+                    display: Image
+                -
+                  handle: image_position
+                  field:
+                    options:
+                      -
+                        key: left
+                        value: Left
+                      -
+                        key: right
+                        value: Right
+                    default: left
+                    type: radio
+                    display: 'Image Position'
         interactive:
           display: Interactive
           instructions: 'Interactive blocks'
@@ -88,7 +132,20 @@ fields:
                 -
                   import: theme
                 -
-                  import: latest_news
+                  import: cta
+                -
+                  handle: heading
+                  field:
+                    type: text
+                    display: Heading
+                -
+                  handle: articles
+                  field:
+                    max_items: 7
+                    collections:
+                      - news
+                    type: entries
+                    display: Articles
             hero_carousel:
               display: 'Hero Carousel'
               fields:
@@ -140,3 +197,71 @@ fields:
                     max_items: 1
                     type: form
                     display: 'Contact Form'
+            fixtures:
+              display: Fixtures
+              icon: calendar-date
+              fields:
+                -
+                  import: theme
+                -
+                  handle: heading
+                  field:
+                    type: text
+                    display: Heading
+                -
+                  import: cta
+                -
+                  handle: fixture_count
+                  field:
+                    default: '3'
+                    type: integer
+                    display: 'Fixture Count'
+                    instructions: 'The number of fixtures to display.'
+            media_carousel:
+              display: 'Media Carousel'
+              icon: media-image-camera
+              fields:
+                -
+                  import: theme
+                -
+                  import: cta
+                -
+                  handle: media_collection
+                  field:
+                    max_items: 1
+                    type: collections
+                    display: Collection
+                -
+                  handle: heading
+                  field:
+                    type: text
+                    display: Heading
+            roster_carousel:
+              display: 'Roster Carousel'
+              icon: media-image-camera
+              fields:
+                -
+                  import: theme
+                -
+                  import: cta
+                -
+                  handle: media_collection
+                  field:
+                    max_items: 1
+                    type: collections
+                    display: Collection
+                -
+                  handle: heading
+                  field:
+                    type: text
+                    display: Heading
+                -
+                  handle: featured_team
+                  field:
+                    max_items: 1
+                    collections:
+                      - teams
+                    query_scopes:
+                      - featured_team
+                    type: entries
+                    display: 'Featured Team'

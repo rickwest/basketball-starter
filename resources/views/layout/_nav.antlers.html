@@ -1,4 +1,5 @@
-<header class="bg-primary sticky top-0 z-50 border-b-2 border-white shadow-2xl" x-data="{ open: false }">
+{{# <header class="bg-primary sticky top-0 z-50 border-b-2 border-white shadow-2xl" x-data="{ open: false }"> #}}
+<header class="bg-primary sticky top-0 z-50 shadow-2xl" x-data="{ open: false }">
     <nav class="mx-auto flex max-w-screen-2xl items-center justify-between py-1 lg:py-2 px-6 lg:px-8" aria-label="Global">
         <div class="flex items-center gap-x-12">
             <a href="/">
@@ -10,13 +11,13 @@
             <div class="hidden lg:flex lg:gap-x-4 xl:gap-x-8">
                 {{ nav:main }}
                     {{ if !children }}
-                        <a href="{{ url }}" class="text-sm font-semibold leading-6 text-white uppercase border-b-2 border-transparent hover:border-secondary" {{ if target }}target="{{ target }}"{{ /if }}>{{ title }}</a>
+                        <a href="{{ url }}" class="text-sm font-semibold leading-6 text-white uppercase border-b-2 border-transparent hover:border-secondary" {{ if url | is_external_url }}target="_blank"{{ /if }}>{{ title }}</a>
                     {{ else }}
                         <div class="group">
-                            <a href="{{ url }}" class="text-sm font-semibold leading-6 text-white uppercase border-b-2 border-transparent hover:border-secondary group-hover:border-secondary" {{ if target }}target="{{ target }}"{{ /if }}>{{ title }}</a>
-                            <div class="invisible absolute z-50 flex flex-col bg-primary p-4 shadow-xl group-hover:visible space-y-4">
+                            <a href="{{ url }}" class="text-sm font-semibold leading-6 text-white uppercase border-b-2 border-transparent hover:border-secondary group-hover:border-secondary" {{ if url | is_external_url }}target="_blank"{{ /if }}>{{ title }}</a>
+                            <div class="invisible absolute z-50 flex flex-col bg-primary p-4 shadow-2xl group-hover:visible space-y-4">
                                 {{ children }}
-                                <a href="{{ url }}" class="text-sm font-semibold leading-6 text-white hover:text-secondary" {{ if target }}target="{{ target }}"{{ /if }}>{{ title }}</a>
+                                <a href="{{ url }}" class="text-sm font-semibold leading-6 text-white hover:text-secondary" {{ if url | is_external_url }}target="_blank"{{ /if }}>{{ title }}</a>
                                 {{ /children }}
                             </div>
                         </div>
@@ -71,7 +72,7 @@
                     <div class="space-y-2 py-6">
                         {{ nav:main }}
                             {{ if !children }}
-                                <a href="{{ url }}" class="-mx-3 block px-3 py-2 text-base font-semibold leading-7 text-white uppercase" {{ if target }}target="{{ target }}"{{ /if }}>{{ title }}</a>
+                                <a href="{{ url }}" class="-mx-3 block px-3 py-2 text-base font-semibold leading-7 text-white uppercase" {{ if url | is_external_url }}target="_blank"{{ /if }}>{{ title }}</a>
                             {{ else }}
                                 <div class="-mx-3" x-data="{ expanded: false }" x-cloak>
                                     <div class="flex">
@@ -84,7 +85,7 @@
                                     </div>
                                     <div class="mt-2 space-y-2" x-show="expanded">
                                         {{ children }}
-                                        <a href="{{ url }}" class="block py-2 pl-6 pr-3 text-sm font-semibold leading-7 text-white hover:text-secondary" {{ if target }}target="{{ target }}"{{ /if }}>{{ title}}</a>
+                                        <a href="{{ url }}" class="block py-2 pl-6 pr-3 text-sm font-semibold leading-7 text-white hover:text-secondary" {{ if url | is_external_url }}target="_blank"{{ /if }}>{{ title}}</a>
                                         {{ /children }}
                                     </div>
                                 </div>
@@ -93,12 +94,12 @@
                     </div>
                     <div class="py-12">
                         <div class="flex gap-x-6">
-                            {{ theme:social_links }}
+                            {{ team:social_links }}
                                 <a href="{{ url}}" target="_blank" class="text-white">
                                     <span class="sr-only">{{ name }}</span>
                                     {{ svg :src="icon" class="h-6 w-auto" }}
                                 </a>
-                            {{ /theme:social_links }}
+                            {{ /team:social_links }}
                         </div>
                     </div>
                 </div>

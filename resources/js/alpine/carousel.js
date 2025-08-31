@@ -19,10 +19,10 @@ export default (autoPlay = false) => ({
         }
 
         if (autoPlay) {
-            options.autoplay = {
-                delay: 5000,
-                disableOnInteraction: false
-            }
+            // options.autoplay = {
+            //     delay: 5000,
+            //     disableOnInteraction: false
+            // }
         }
 
         new Swiper(this.$refs.swiper, options)

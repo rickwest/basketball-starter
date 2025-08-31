@@ -4,7 +4,8 @@
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>{{ title ?? site:name }}</title>
+        <title>{{ title }} | {{ team:name }}</title>
+        <link rel="icon" type="image/png" href="{{ team:logo }}">
         {{ vite src="resources/js/site.js|resources/css/site.css" }}
         <style>
             :root {
@@ -25,10 +26,12 @@
         {{ if theme:front_brand_url }}
         <link href="{{ theme:front_brand_url }}" rel="stylesheet">
         {{ /if }}
+        {{ livewire:styles }}
     </head>
     <body class="font-sans leading-normal text-slate-800 dark:text-gray-400 bg-white scroll-smooth">
         {{ partial:layout.nav }}
             {{ template_content }}
         {{ partial:layout.footer }}
-    </body>
+        {{ livewire:scriptConfig }}
+</body>
 </html>

@@ -1,0 +1,56 @@
+<div>
+    {{# Filters #}}
+    <div class="grid gap-4 lg:gap-6 lg:grid-cols-4">
+        <div class="w-full">
+            <div class="lg:pb-2 text-sm font-medium md:text-base text-primary font-oswald">Season</div>
+            <select wire:model.live="season" class="w-full rounded-md border-primary focus:border-primary focus:ring-0">
+                {{ taxonomy:season }}
+                    <option value="{{ title }}">{{ title }}</option>
+                {{ /taxonomy:season }}
+            </select>
+        </div>
+        <div class="w-full">
+            <div class="lg:pb-2 text-sm font-medium md:text-base text-primary font-oswald">Competition</div>
+            <select wire:model.live="competition" class="w-full rounded-md border-primary focus:border-primary focus:ring-0">
+                <option value="">All</option>
+                {{ collection:competitions }}
+                    <option value="{{ title }}">{{ title }}</option>
+                {{ /collection:competitions }}
+            </select>
+        </div>
+        <div class="w-full">
+            <div class="lg:pb-2 text-sm font-medium md:text-base text-primary font-oswald">Date</div>
+            <select wire:model.live="type" class="w-full rounded-md border-primary focus:border-primary focus:ring-0">
+                <option value="upcoming">Upcoming</option>
+                <option value="past">Past</option>
+            </select>
+        </div>
+
+        <div class="w-full">
+            <div class="lg:pb-2 text-sm font-medium md:text-base text-primary font-oswald">Home / Away</div>
+            <select wire:model.live="location" class="w-full rounded-md border-primary focus:border-primary focus:ring-0">
+                <option value="">All</option>
+                <option value="home">Home</option>
+                <option value="away">Away</option>
+            </select>
+        </div>
+    </div>
+
+    <div wire:loading.flex class="justify-center my-10">
+        {{ team:logo }}
+        <img src="{{ url }}" alt="{{ alt }}" class="h-12 lg:h-16 animate-ping" />
+        {{ /team:logo }}
+    </div>
+
+    <div wire:loading.remove>
+        {{ if (fixtures | length) === 0 }}
+            <p class="mt-6">No fixtures.</p>
+        {{ else }}
+            {{ fixtures }}
+            <div class="my-6">
+                {{ partial:fixtures.fixture  }}
+            </div>
+            {{ /fixtures }}
+        {{ /if }}
+    </div>
+</div>

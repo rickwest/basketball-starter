@@ -23,25 +23,25 @@
             <div class="sm:col-span-2">
                 <label for="name" class="block text-sm/6 font-semibold text-primary">Name</label>
                 <div class="mt-2">
-                    <input id="name" type="text" name="name" x-model="formData.name" autocomplete="name" value="{{ old:name }}" class="block w-full rounded-md bg-white px-3.5 py-2 text-base text-primary outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-secondary" required />
+                    <input id="name" type="text" name="name" x-model="formData.name" autocomplete="name" value="{{ old:name }}" class="block w-full rounded-md bg-white px-3.5 py-2 text-base text-primary focus:ring-0 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-secondary" required />
                 </div>
             </div>
             <div class="sm:col-span-2">
                 <label for="email" class="block text-sm/6 font-semibold text-primary">Email</label>
                 <div class="mt-2">
-                    <input id="email" type="email" name="email" x-model="formData.email" autocomplete="email" value="{{ old:email }}" class="block w-full rounded-md bg-white px-3.5 py-2 text-base text-primary outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-secondary" required/>
+                    <input id="email" type="email" name="email" x-model="formData.email" autocomplete="email" value="{{ old:email }}" class="block w-full rounded-md bg-white px-3.5 py-2 text-base text-primary focus:ring-0  outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-secondary" required/>
                 </div>
             </div>
             <div class="sm:col-span-2">
                 <label for="subject" class="block text-sm/6 font-semibold text-primary">Subject</label>
                 <div class="mt-2">
-                    <input id="subject" type="text" name="subject" x-model="formData.subject" value="{{ old:subject }}" class="block w-full rounded-md bg-white px-3.5 py-2 text-base text-primary outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-secondary" required />
+                    <input id="subject" type="text" name="subject" x-model="formData.subject" value="{{ old:subject }}" class="block w-full rounded-md bg-white px-3.5 py-2 text-base text-primary focus:ring-0  outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-secondary" required />
                 </div>
             </div>
             <div class="sm:col-span-2">
                 <label for="message" class="block text-sm/6 font-semibold text-primary">Message</label>
             <div class="mt-2">
-                <textarea id="message" name="message" x-model="formData.message" rows="3" class="block w-full rounded-md bg-white px-3.5 py-2 text-base text-primary outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-secondary" required>{{ old:message }}</textarea>
+                <textarea id="message" name="message" x-model="formData.message" rows="3" class="block w-full rounded-md bg-white px-3.5 py-2 text-base text-primary focus:ring-0  outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-secondary" required>{{ old:message }}</textarea>
             </div>
         </div>
     </div>

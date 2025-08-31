@@ -5,6 +5,7 @@
 @theme {
     --color-primary: var(--primary-color);
     --color-secondary: var(--secondary-color);
+    --color-accent: var(--color-secondary);
 
     --font-sans: 'Poppins', 'ui-sans-serif', 'system-ui', 'sans-serif', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji' ;
     --font-brand: var(--font-brand);
@@ -16,21 +17,30 @@
 
     --color-button: var(--color-white);
     --color-button-bg: var(--color-primary);
+    --color-button-bg-hover: var(--color-primary);
 
-    --color-button-inverted: var(--color-primary);
-    --color-button-inverted-bg: var(--color-white);
+    --color-button-outline: var(--color-white);
+    --color-button-outline-bg: var(--color-primary);
 
     --color-button-accent: var(--color-primary);
     --color-button-accent-bg: var(--color-secondary);
+
+    --color-card-surface: var(--color-white);
+    --color-card-body: var(--color-primary);
+
+    --color-card-surface-inverted: var(--color-primary);
+    --color-card-body-inverted: var(--color-white);
 }
 
 @import "./theme/theme.css";
 @import "./theme/components.css";
 
 @plugin "@tailwindcss/typography";
+@plugin "@tailwindcss/forms";
 
 :root {
-    --swiper-pagination-color: var(--secondary-color);
+    --swiper-pagination-color: var(--color-secondary);
     --swiper-pagination-bullet-inactive-color: var(--color-white);
     --swiper-pagination-bullet-inactive-opacity: 0.6;
+    --swiper-navigation-size: 44px;
 }

@@ -1,12 +1,23 @@
-<div class="bg-white py-12">
-    <div class="mx-auto max-w-screen-2xl px-6 lg:px-8">
-        {{ collection:photos paginate="12" as="photos" }}
-        <div class="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-            {{ photos }}
-            {{ partial:photos.photos-card variant="vertical" }}
-            {{ /photos }}
+<div class="theme-dark">
+    <div class="bg-surface py-12">
+        <div class="mx-auto max-w-screen-2xl px-6 lg:px-8">
+            {{ collection:photos paginate="11" as="photos" }}
+            <div class="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+                {{ photos }}
+                {{ if first }}
+                    <div class="hidden sm:flex sm:col-span-2">
+                        {{ partial:photos.photos-card variant="landscape" }}
+                    </div>
+                    <div class="sm:hidden">
+                        {{ partial:photos.photos-card }}
+                    </div>
+                {{ else }}
+                    {{ partial:photos.photos-card }}
+                {{ /if }}
+                {{ /photos }}
+            </div>
+            {{ partial:components.pagination }}
+            {{ /collection:photos }}
         </div>
-        {{ partial:components.pagination }}
-        {{ /collection:photos }}
     </div>
 </div>

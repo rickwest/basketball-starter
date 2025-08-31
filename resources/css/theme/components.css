@@ -6,21 +6,21 @@
     &:hover,
     &:focus {
         color: var(--color-button);
-        background-color: var(--color-button-bg);
+        background-color: var(--color-button-bg-hover);
         border: 2px solid var(--color-button-bg);
     }
 }
 
 .button-outline {
-    color: var(--color-button-inverted);
-    background-color: var(--color-button-inverted-bg);
-    border: 2px solid var(--color-button-inverted);
+    color: var(--color-button-outline-bg);
+    background-color: var(--color-button-outline);
+    border: 2px solid var(--color-button-outline-bg);
 
     &:hover,
     &:focus {
-        color: var(--color-button);
-        background-color: var(--color-button-bg);
-        border: 2px solid var(--color-button-bg);
+        color: var(--color-button-outline);
+        background-color: var(--color-button-outline-bg);
+        border: 2px solid var(--color-button-outline-bg);
     }
 }
 
@@ -33,6 +33,19 @@
     &:focus {
         color: var(--color-button-accent);
         background-color: var(--color-white);
-        border: 2px solid var(--color-white);
+        border: 2px solid var(--color-button-accent-bg);
     }
+}
+
+/* Swiper buttons */
+.swiper-button-next {
+    @apply absolute top-1/2 -mt-[28px] right-2 cursor-pointer z-10 flex justify-center items-center h-14 w-14 bg-white rounded-full text-primary shadow hover:shadow-2xl
+}
+
+.swiper-button-prev {
+    @apply absolute top-1/2 -mt-[28px] left-2 cursor-pointer z-10 flex justify-center items-center h-14 w-14 bg-white rounded-full text-primary shadow hover:shadow-2xl
+}
+
+.swiper-button-disabled {
+    @apply hidden
 }

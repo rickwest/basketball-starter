@@ -1,35 +1,65 @@
-{{ partial:page_builder.block }}
-<div class="py-16 sm:py-24 bg-surface">
-    <div class="mx-auto max-w-screen-2xl px-6 lg:px-8">
-        <div class="flex justify-between">
-            <h1 class="text-3xl font-semibold font-brand text-heading sm:text-5xl">{{ heading }}</h1>
-            <div class="hidden sm:block">
-                {{ partial:components.button href="/news" variant="outline" text="View more" class="rounded-full uppercase" }}
+{{ button_class = '' }}
+
+{{ if rounded }}
+    {{ button_class += 'rounded-full' }}
+{{ /if }}
+
+<div class="lg:hidden">
+    {{ partial:page_builder.carousel_block }}
+        {{ if articles }}
+            {{ articles }}
+                <div class="swiper-slide flex !h-auto">
+                    {{ partial:news.article-card variant="vertical" }}
+                </div>
+            {{ /articles }}
+        {{ else }}
+            {{ collection:news limit="7" }}
+            <div class="swiper-slide flex !h-auto">
+                {{ partial:news.article-card variant="vertical" }}
+            </div>
+            {{ /collection:news }}
+        {{ /if }}
+    {{ /partial:page_builder.carousel_block }}
+</div>
+
+<div class="hidden lg:block">
+    {{ partial:page_builder.block }}
+        <div class="py-16 sm:py-24 bg-surface">
+            <div class="mx-auto max-w-screen-2xl px-6 lg:px-8">
+                <div class="flex justify-between">
+                    <h1 class="text-3xl font-semibold font-brand text-heading sm:text-5xl uppercase">{{ heading }}</h1>
+                    <div class="hidden sm:block">
+                        {{ partial:components.button :href="link" :variant="variant" :text="label" :class="button_class" }}
+                    </div>
+                </div>
+
+                <div class="mt-6 mx-auto grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+                    {{ if articles }}
+                        {{ articles }}
+                        {{ partial:news.article-card variant="vertical" }}
+                        {{ /articles }}
+                    {{ else }}
+                        {{ collection:news limit="7" }}
+                            {{ if first }}
+                                <div class="hidden sm:flex sm:col-span-2">
+                                    {{ partial:news.article-card variant="landscape" }}
+                                </div>
+                                <div class="sm:hidden">
+                                    {{ partial:news.article-card }}
+                                </div>
+                            {{ else }}
+                                {{ partial:news.article-card }}
+                            {{ /if }}
+                        {{ /collection:news }}
+                    {{ /if }}
+                </div>
+
+            <div class="flex justify-center sm:hidden mt-6">
+                {{ partial:components.button :href="link" :variant="variant" :text="label" :class="button_class" }}
             </div>
         </div>
-        <div class="mt-6 mx-auto grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {{ if articles }}
-                {{ articles }}
-                {{ partial:news.article-card variant="vertical" }}
-                {{ /articles }}
-            {{ else }}
-                {{ collection:news limit="7" }}
-                    {{ if first }}
-                        <div class="hidden sm:flex sm:col-span-2">
-                            {{ partial:news.article-card variant="horizontal" }}
-                        </div>
-                        <div class="sm:hidden">
-                            {{ partial:news.article-card variant="vertical" }}
-                        </div>
-                    {{ else }}
-                        {{ partial:news.article-card variant="vertical" }}
-                    {{ /if }}
-                {{ /collection:news }}
-            {{ /if }}
-        </div>
-        <div class="flex justify-center sm:hidden mt-6">
-            {{ partial:components.button href="/news" :variant="theme == 'dark' ? 'white-outline-rounded' : 'primary-outline-rounded'" size="lg" text="View more" }}
-        </div>
     </div>
+    {{ /partial:page_builder.block }}
 </div>
-{{ /partial:page_builder.block }}
+
+

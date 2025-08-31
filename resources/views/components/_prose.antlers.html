@@ -1,0 +1,27 @@
+ <div class="max-w-full prose {{ prose_xl ? 'lg:prose-xl' : '' }} {{ theme == 'dark' ? 'prose-invert' : '' }} prose-headings:text-heading prose-headings:uppercase prose-headings:font-brand prose-img:mx-auto">
+    {{ content }}
+
+    {{ if type == "text" }}
+    <div class="text">
+    {{ text }}
+    </div>
+    {{ /if }}
+
+    {{ if type == "cta" }}
+        <div class="not-prose">
+            {{ partial:components.button :href="link" :variant="variant" :text="label" class="uppercase" :class="rounded ? 'rounded-full' : ''" }}
+        </div>
+    {{ /if }}
+
+    {{ if type == "video_embed" }}
+        {{ if video | is_embeddable }}
+            <!-- Youtube and Vimeo -->
+            <iframe src="{{ video | embed_url }}" class="w-full aspect-video" allowfullscreen></iframe>
+        {{ else }}
+            <!-- Other HTML5 video types -->
+            <video src="{{ video | embed_url }}" class="w-full aspect-video"></video>
+        {{ /if }}
+    {{ /if }}
+
+    {{ /content }}
+</div>

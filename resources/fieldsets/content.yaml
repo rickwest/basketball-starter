@@ -7,8 +7,10 @@ fields:
       type: bard
       display: Content
       buttons:
+        - h1
         - h2
         - h3
+        - h4
         - bold
         - italic
         - unorderedlist
@@ -18,10 +20,71 @@ fields:
         - anchor
         - image
         - table
-        - h1
-        - h4
         - underline
         - alignleft
         - aligncenter
         - alignright
         - alignjustify
+        - horizontalrule
+      container: assets
+      link_collections:
+        - news
+        - pages
+        - photos
+        - videos
+      sets:
+        new_set_group:
+          display: 'New Set Group'
+          sets:
+            video_embed:
+              display: 'Video Embed'
+              fields:
+                -
+                  handle: video
+                  field:
+                    type: video
+                    display: Video
+            cta:
+              display: CTA
+              icon: direction-buttons
+              fields:
+                -
+                  handle: link
+                  field:
+                    collections:
+                      - pages
+                      - news
+                      - videos
+                      - photos
+                    type: link
+                    display: Link
+                    width: 50
+                -
+                  handle: label
+                  field:
+                    type: text
+                    display: Label
+                    width: 50
+                -
+                  handle: variant
+                  field:
+                    options:
+                      -
+                        key: null
+                        value: Default
+                      -
+                        key: outline
+                        value: Outline
+                      -
+                        key: accent
+                        value: Accent
+                    type: select
+                    display: Variant
+                    width: 66
+                    instructions: 'Colour variant'
+                -
+                  handle: rounded
+                  field:
+                    type: toggle
+                    display: Rounded
+                    width: 33

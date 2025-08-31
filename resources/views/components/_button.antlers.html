@@ -1,5 +1,5 @@
 {{ if variant == "accent" }}
-    {{ variant_class = "button-accent" }}}
+    {{ variant_class = "button-accent" }}
 {{ elseif variant == "outline" }}
     {{ variant_class = "button-outline" }}
 {{ else }}
@@ -7,7 +7,7 @@
 {{ /if }}
 
 {{ if href }}
-    <a href="{{ href }}" class="px-8 py-2.5 text-sm font-semibold inline-flex items-center justify-center cursor-pointer transition-colors {{ variant_class}} {{ class }}">
+    <a href="{{ href }}" class="px-8 py-2.5 text-sm font-semibold inline-flex items-center justify-center cursor-pointer shadow-lg hover:shadow-2xl transition-colors rounded uppercase {{ variant_class}} {{ class }}">
         {{ if text }}
             {{ text }}
         {{ else }}
@@ -15,7 +15,7 @@
         {{ /if }}
     </a>
 {{ else }}
-    <button type="submit" class="px-8 py-2.5 text-sm font-semibold inline-flex items-center justify-center cursor-pointer transition-colors {{ variant_class}} {{ class }}">
+    <button type="submit" class="px-8 py-2.5 text-sm font-semibold inline-flex items-center justify-center cursor-pointer transition-colors shadow-lg hover:shadow-2xl rounded uppercase {{ variant_class}} {{ class }}">
         {{ if text }}
             {{ text }}
         {{ else }}

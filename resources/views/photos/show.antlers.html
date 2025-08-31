@@ -15,24 +15,7 @@
                         {{ /if }}
                     </div>
                 </div>
-                <div x-data="copyText('{{ current_url }}')">
-                    <button type="button" x-on:click="copy"
-                            class="appearance-none cursor-pointer overflow-hidden uppercase transition-colors duration-150 text-white hover:bg-primary hover:text-white focus:bg-primary focus:border-primary focus:text-white rounded-full border-2 border-white hover:no-underline p-0 inline-flex items-center justify-center w-10 h-10"
-                            aria-label="Copy URL to share this article">
-                        <template x-if="!copied">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"
-                                 focusable="false">
-                                <path fill="currentColor"
-                                      d="m16.407 7.922-1.543 1.542-2.7-2.7a3.823 3.823 0 0 0-5.4 0 3.823 3.823 0 0 0 0 5.4l2.7 2.7-1.542 1.543-2.7-2.7a6.007 6.007 0 0 1 0-8.485 6.007 6.007 0 0 1 8.485 0zm4.243 4.242a6.007 6.007 0 0 1 0 8.486c-2.302 2.301-6.021 2.333-8.368.105L9.464 17.95l1.543-1.543 2.7 2.7a3.823 3.823 0 0 0 5.4 0 3.823 3.823 0 0 0 0-5.4l-2.7-2.7 1.543-1.543zm-2.7 4.243-1.543 1.543-8.485-8.486 1.542-1.542z"></path>
-                            </svg>
-                        </template>
-                        <template x-if="copied">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6">
-                                <path fill-rule="evenodd" d="M19.916 4.626a.75.75 0 0 1 .208 1.04l-9 13.5a.75.75 0 0 1-1.154.114l-6-6a.75.75 0 0 1 1.06-1.06l5.353 5.353 8.493-12.74a.75.75 0 0 1 1.04-.207Z" clip-rule="evenodd" />
-                            </svg>
-                        </template>
-                    </button>
-                </div>
+                {{ partial:components.copy :text="current_url" }}
             </div>
         </div>
     </div>

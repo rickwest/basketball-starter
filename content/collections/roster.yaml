@@ -1,0 +1,6 @@
+title: Roster
+template: roster/index
+revisions: false
+date_behavior:
+  past: public
+  future: private

@@ -1,0 +1,30 @@
+{{ button_class = '' }}
+
+{{ if rounded }}
+    {{ button_class += 'rounded-full' }}
+{{ /if }}
+
+{{ partial:page_builder.block }}
+<div class="py-16 sm:py-24 bg-surface">
+    <div class="mx-auto max-w-screen-2xl px-6 lg:px-8">
+        <div class="flex justify-between">
+            <h1 class="text-3xl font-semibold font-brand text-heading sm:text-5xl uppercase">{{ heading }}</h1>
+            <div class="hidden sm:block">
+                {{ partial:components.button :href="link" :variant="variant" :text="label" :class="button_class" }}
+            </div>
+        </div>
+        {{ collection from="fixtures" sort="date:asc" show_past="false" show_future="true" :limit="fixture_count" }}
+            <div class="my-6">
+                {{ if no_results }}
+                    No upcoming games.
+                {{ else }}
+                    {{ partial:fixtures.fixture }}
+                {{ /if }}
+            </div>
+        {{ /collection }}
+        <div class="flex justify-center sm:hidden mt-6">
+            {{ partial:components.button :href="link" :variant="variant" :text="label" :class="button_class" }}
+        </div>
+    </div>
+</div>
+{{ /partial:page_builder.block }}

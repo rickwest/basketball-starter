@@ -1,0 +1,26 @@
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              required: true
+              validate:
+                - required
+          -
+            handle: location
+            field:
+              type: text
+              display: Location
+              width: 75
+          -
+            handle: postcode
+            field:
+              type: text
+              display: Postcode
+              width: 25
+title: Venue
